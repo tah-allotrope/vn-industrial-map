@@ -8,7 +8,7 @@
 <title>Allotrope &middot; Vietnam Industrial Parks &amp; Factories</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Cabin:wght@400;500;600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Cabin:wght@400;500;600;700&display=swap" rel="stylesheet">
 <script>
 (function () {
   var t = null;
@@ -36,10 +36,9 @@
   --amber: #f59e0b;
   --amber-soft: rgba(245, 158, 11, 0.16);
   --coral: #f43f5e;
-  --shadow: 0 10px 28px rgba(0, 0, 0, 0.36);
   --radius: 10px;
-  --font: "Cabin", "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
-  --mono: "Inter", ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  --font: "Cabin", system-ui, -apple-system, sans-serif;
+  --mono: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
   color-scheme: dark;
 }
 
@@ -58,7 +57,6 @@ html[data-theme="light"] {
   --accent-soft: rgba(15, 118, 110, 0.1);
   --amber: #d97706;
   --amber-soft: rgba(217, 119, 6, 0.12);
-  --shadow: 0 10px 28px rgba(15, 23, 42, 0.12);
   color-scheme: light;
 }
 
@@ -66,6 +64,7 @@ html[data-theme="light"] {
 html, body { margin: 0; height: 100%; }
 body {
   font-family: var(--font);
+  font-variant-numeric: tabular-nums;
   background: var(--bg);
   color: var(--text);
   overflow: hidden;
@@ -109,9 +108,10 @@ html[data-theme="light"] .logo-light { display: block; }
   border: 1px solid var(--border-soft);
   white-space: nowrap;
 }
-.kpi-lbl { font-size: 10px; text-transform: uppercase; letter-spacing: 0.05em; color: var(--muted); }
+.kpi-lbl { font-size: 10px; font-weight: 600; color: var(--muted); }
 .kpi b { font-family: var(--mono); font-size: 13.5px; font-weight: 700; }
-.kpi-sub { font-size: 10px; color: var(--muted); font-family: var(--mono); }
+.kpi-sub { font-size: 10px; color: var(--muted); }
+.kpi b, .kpi-sub, .pill .n, .metric, .badge, .rail-count, .band, .legend-ticks, .range-ends { font-variant-numeric: tabular-nums; }
 
 .top-actions { display: flex; align-items: center; gap: 6px; flex-shrink: 0; flex-wrap: wrap; }
 .seg { display: inline-flex; border: 1px solid var(--border); border-radius: 7px; overflow: hidden; background: var(--surface-2); }
@@ -124,6 +124,9 @@ html[data-theme="light"] .logo-light { display: block; }
   padding: 5px 9px;
 }
 .seg button.active { background: var(--accent); color: #fff; }
+.scope-seg { display: flex; width: 100%; }
+.scope-seg button { flex: 1; padding: 7px 10px; font-size: 12px; }
+.scope-note { font-size: 10.5px; color: var(--muted); font-variant-numeric: tabular-nums; }
 .btn {
   border: 1px solid var(--border);
   background: var(--surface-2);
@@ -164,22 +167,26 @@ html[data-theme="light"] .logo-light { display: block; }
 }
 .stage {
   flex: 1;
-  position: relative;
   min-width: 0;
   min-height: 0;
   overflow: hidden;
   background: var(--bg);
 }
-.stage canvas { display: block; width: 100%; height: 100%; cursor: grab; touch-action: none; }
-.stage canvas:active { cursor: grabbing; }
+.map-stage {
+  display: flex;
+  flex-direction: column;
+}
+.map-canvas-wrap { flex: 1; position: relative; min-height: 0; overflow: hidden; background: var(--bg); }
+.map-canvas-wrap canvas { display: block; width: 100%; height: 100%; cursor: grab; touch-action: none; }
+.map-canvas-wrap canvas:active { cursor: grabbing; }
 
 /* Filter rail */
 .rail-head { display: flex; align-items: center; justify-content: space-between; }
 .rail-head strong { font-size: 13px; }
 .fgroup { display: flex; flex-direction: column; gap: 6px; border-bottom: 1px solid var(--border-soft); padding-bottom: 10px; }
 .fgroup:last-of-type { border-bottom: 0; }
-.flabel { font-size: 10px; text-transform: uppercase; letter-spacing: 0.055em; color: var(--muted); font-weight: 700; display: flex; justify-content: space-between; gap: 6px; }
-.flabel b { font-family: var(--mono); color: var(--text); font-weight: 600; letter-spacing: 0; text-transform: none; }
+.flabel { font-size: 11px; color: var(--muted); font-weight: 600; display: flex; justify-content: space-between; gap: 6px; }
+.flabel b { font-family: var(--font); color: var(--text); font-weight: 600; font-variant-numeric: tabular-nums; }
 .input, .select {
   width: 100%;
   min-width: 0;
@@ -215,11 +222,17 @@ input[type="range"] { width: 100%; accent-color: var(--accent); }
 .rail-foot { margin-top: auto; font-size: 10px; color: var(--muted); line-height: 1.45; }
 .rail-foot .built { display: block; margin-top: 4px; font-family: var(--mono); }
 
-/* Map overlays */
-.map-top { position: absolute; top: 10px; left: 10px; z-index: 12; max-width: calc(100% - 20px); }
-.map-card { background: rgba(17, 27, 46, 0.9); border: 1px solid var(--border); border-radius: 9px; box-shadow: var(--shadow); }
-html[data-theme="light"] .map-card { background: rgba(255, 255, 255, 0.94); }
-.map-tools { display: flex; align-items: center; gap: 5px; padding: 5px; flex-wrap: wrap; }
+/* Docked map chrome: toolbar and legend sit outside the canvas, never over it */
+.map-toolbar {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex-wrap: wrap;
+  padding: 6px 10px;
+  background: var(--surface);
+  border-bottom: 1px solid var(--border);
+  flex-shrink: 0;
+}
 .mini-select {
   border: 1px solid var(--border);
   background: var(--surface-2);
@@ -229,61 +242,74 @@ html[data-theme="light"] .map-card { background: rgba(255, 255, 255, 0.94); }
   font-size: 10.5px;
   max-width: 150px;
 }
-.zoom-hud { position: absolute; top: 10px; right: 10px; z-index: 12; display: flex; flex-direction: column; align-items: flex-end; gap: 5px; max-width: calc(100% - 20px); }
-.band {
-  font-family: var(--mono);
-  font-size: 10.5px;
-  padding: 4px 9px;
-  border-radius: 999px;
-  background: rgba(17, 27, 46, 0.92);
-  color: #eef2f8;
-  border: 1px solid rgba(255, 255, 255, 0.16);
-  white-space: nowrap;
-}
-.band.band-3 { background: var(--accent); color: #04221f; border-color: var(--accent-2); }
-.jumps { display: flex; gap: 4px; flex-wrap: wrap; justify-content: flex-end; }
+.jumps { display: flex; gap: 4px; flex-wrap: wrap; margin-left: auto; }
 .mini {
   border: 1px solid var(--border);
-  background: var(--surface);
+  background: var(--surface-2);
   color: var(--text);
   border-radius: 6px;
   padding: 4px 7px;
   font-size: 10.5px;
   font-weight: 600;
   white-space: nowrap;
-  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.18);
 }
 .mini:hover { border-color: var(--accent); color: var(--accent-2); }
-.mini.sq { width: 26px; padding: 3px 0; text-align: center; font-size: 14px; line-height: 1.2; }
-
-.legend {
-  position: absolute;
-  left: 10px;
-  bottom: 12px;
-  z-index: 11;
-  width: 206px;
-  max-width: calc(100% - 20px);
-  padding: 7px 9px;
-  border-radius: 9px;
-  background: rgba(17, 27, 46, 0.92);
+.band {
+  font-size: 10.5px;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+  padding: 4px 9px;
+  border-radius: 999px;
+  background: var(--surface-2);
+  color: var(--text);
   border: 1px solid var(--border);
-  box-shadow: var(--shadow);
-  font-size: 10px;
-  color: #eef2f8;
+  white-space: nowrap;
+  flex-shrink: 0;
 }
-html[data-theme="light"] .legend { background: rgba(255, 255, 255, 0.95); color: var(--text); }
-.legend-title { font-size: 9.5px; text-transform: uppercase; letter-spacing: 0.06em; opacity: 0.75; margin-bottom: 4px; }
-.ramp { height: 7px; border-radius: 4px; background: linear-gradient(90deg, #102438, #14948a, #a7f3d0); }
-.legend-ticks { display: flex; justify-content: space-between; font-family: var(--mono); font-size: 8.5px; opacity: 0.7; margin-top: 2px; }
-.legend-row { display: flex; align-items: center; gap: 4px; margin-top: 4px; flex-wrap: wrap; }
-.legend-row span { margin-right: 4px; }
-.dot { width: 8px; height: 8px; border-radius: 50%; display: inline-block; }
+.band.band-3 { background: var(--accent); color: #04221f; border-color: var(--accent-2); }
+.map-zoom {
+  position: absolute;
+  right: 10px;
+  bottom: 10px;
+  z-index: 12;
+  display: flex;
+  gap: 4px;
+}
+.zoom-btn {
+  width: 30px;
+  height: 30px;
+  border: 1px solid var(--border);
+  background: var(--surface);
+  color: var(--text);
+  border-radius: 6px;
+  padding: 0;
+  font-size: 16px;
+  line-height: 1;
+}
+.zoom-btn:hover { border-color: var(--accent); color: var(--accent-2); }
+.map-legend-bar {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  flex-wrap: wrap;
+  padding: 6px 10px;
+  background: var(--surface);
+  border-top: 1px solid var(--border);
+  font-size: 10.5px;
+  color: var(--text);
+  flex-shrink: 0;
+}
+.legend-title { font-size: 11px; font-weight: 600; color: var(--muted); }
+.legend-item { display: inline-flex; align-items: center; gap: 4px; flex-wrap: wrap; }
+.legend-ramp-wrap { gap: 6px; }
+.ramp { width: 120px; height: 7px; border-radius: 4px; background: linear-gradient(90deg, #102438, #14948a, #a7f3d0); flex-shrink: 0; }
+.legend-ticks { display: inline-flex; align-items: center; gap: 2px; font-size: 10px; color: var(--muted); font-variant-numeric: tabular-nums; white-space: nowrap; }
+.dot { width: 8px; height: 8px; border-radius: 50%; display: inline-block; flex-shrink: 0; }
 .dot.high { background: var(--accent-2); }
 .dot.medium { background: var(--amber); }
 .dot.low { background: #94a3b8; }
-.diamond { width: 8px; height: 8px; background: var(--accent-2); transform: rotate(45deg); display: inline-block; }
-.halo { width: 10px; height: 10px; border-radius: 50%; border: 1.5px dashed #94a3b8; display: inline-block; }
-
+.diamond { width: 8px; height: 8px; background: var(--accent-2); transform: rotate(45deg); display: inline-block; flex-shrink: 0; }
+.halo { width: 10px; height: 10px; border-radius: 50%; border: 1.5px dashed #94a3b8; display: inline-block; flex-shrink: 0; }
 .map-tooltip {
   position: absolute;
   z-index: 20;
@@ -294,23 +320,23 @@ html[data-theme="light"] .legend { background: rgba(255, 255, 255, 0.95); color:
   background: rgba(8, 16, 29, 0.96);
   color: #f8fafc;
   border: 1px solid rgba(255, 255, 255, 0.14);
-  box-shadow: 0 10px 24px rgba(0, 0, 0, 0.4);
+  box-shadow: 0 6px 18px rgba(2, 6, 17, 0.28);
   font-size: 11px;
   line-height: 1.45;
 }
 .map-fallback {
-  position: absolute;
-  inset: 0;
   display: flex;
   flex-direction: column;
   align-items: center;
   justify-content: center;
-  gap: 6px;
-  padding: 24px;
+  gap: 4px;
+  padding: 14px 20px;
   text-align: center;
   background: var(--surface-2);
+  border-top: 1px solid var(--border);
   color: var(--muted);
   font-size: 12px;
+  flex-shrink: 0;
 }
 
 /* Right rail */
@@ -336,9 +362,9 @@ html[data-theme="light"] .legend { background: rgba(255, 255, 255, 0.95); color:
   border-radius: 9px;
   padding: 8px 9px;
   cursor: pointer;
-  transition: border-color 120ms ease, box-shadow 120ms ease;
+  transition: border-color 120ms ease;
 }
-.card:hover { border-color: var(--accent); box-shadow: 0 3px 12px rgba(20, 184, 166, 0.14); }
+.card:hover { border-color: var(--accent); }
 .card.selected { border-color: var(--accent); background: var(--accent-soft); }
 .card-top { display: flex; align-items: flex-start; justify-content: space-between; gap: 6px; }
 .card-title { font-size: 12.5px; font-weight: 600; line-height: 1.25; }
@@ -392,9 +418,9 @@ html[data-theme="light"] .legend { background: rgba(255, 255, 255, 0.95); color:
 .facts { display: grid; grid-template-columns: 1fr 1fr; gap: 5px; }
 .fact { background: var(--surface-2); border: 1px solid var(--border-soft); border-radius: 6px; padding: 5px 7px; min-width: 0; }
 .fact.wide { grid-column: 1 / -1; }
-.fact span { display: block; font-size: 9px; text-transform: uppercase; letter-spacing: 0.04em; color: var(--muted); }
+.fact span { display: block; font-size: 10px; font-weight: 600; color: var(--muted); }
 .fact b { display: block; font-size: 11.5px; font-weight: 600; margin-top: 1px; overflow-wrap: anywhere; }
-.detail-sec { font-size: 9.5px; text-transform: uppercase; letter-spacing: 0.05em; color: var(--muted); font-weight: 700; margin-top: 2px; }
+.detail-sec { font-size: 11px; color: var(--muted); font-weight: 600; margin-top: 2px; }
 .notes { font-size: 11px; line-height: 1.45; color: var(--text); background: var(--surface-2); border-radius: 6px; padding: 6px 8px; }
 .srcs { display: flex; flex-wrap: wrap; gap: 3px; }
 .srcs i { font-style: normal; font-family: var(--mono); font-size: 9.5px; background: var(--surface-3); border-radius: 4px; padding: 1px 4px; }
@@ -415,7 +441,7 @@ html[data-theme="light"] .legend { background: rgba(255, 255, 255, 0.95); color:
 .cmp-chip { border: 1px solid var(--border); background: var(--surface); color: var(--text); border-radius: 5px; padding: 2px 6px; font-size: 10px; max-width: 150px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .cmp-chip:hover { border-color: var(--coral); }
 .modal-backdrop { position: fixed; inset: 0; z-index: 60; background: rgba(4, 10, 20, 0.66); display: flex; align-items: center; justify-content: center; padding: 16px; }
-.modal { width: 860px; min-width: 0; max-width: 100%; max-height: 88vh; display: flex; flex-direction: column; background: var(--surface); color: var(--text); border: 1px solid var(--border); border-radius: 12px; box-shadow: 0 24px 60px rgba(0, 0, 0, 0.45); overflow: hidden; }
+.modal { width: 860px; min-width: 0; max-width: 100%; max-height: 88vh; display: flex; flex-direction: column; background: var(--surface); color: var(--text); border: 1px solid var(--border); border-radius: 12px; box-shadow: 0 6px 18px rgba(2, 6, 17, 0.28); overflow: hidden; }
 .modal-head { display: flex; align-items: center; justify-content: space-between; gap: 10px; padding: 11px 14px; border-bottom: 1px solid var(--border); }
 .modal-head h2 { margin: 0; font-size: 15px; }
 .icon-btn { width: 26px; height: 26px; border-radius: 6px; border: 1px solid var(--border); background: transparent; color: var(--text); font-size: 14px; line-height: 1; }
@@ -423,12 +449,8 @@ html[data-theme="light"] .legend { background: rgba(255, 255, 255, 0.95); color:
 .table-wrap { width: 100%; min-width: 0; overflow-x: auto; }
 .cmp-table { width: 100%; min-width: 560px; border-collapse: collapse; font-size: 11.5px; }
 .cmp-table th, .cmp-table td { border-bottom: 1px solid var(--border); padding: 6px 7px; text-align: left; vertical-align: top; }
-.cmp-table th { font-size: 10px; text-transform: uppercase; letter-spacing: 0.04em; color: var(--muted); background: var(--surface-2); }
-.toast { position: fixed; left: 50%; bottom: 18px; transform: translateX(-50%); z-index: 80; background: var(--accent); color: #04221f; font-size: 11.5px; font-weight: 600; padding: 7px 12px; border-radius: 8px; box-shadow: var(--shadow); }
-
-/* Engine-generated overlays, if present */
-.map-controls { position: absolute; left: 10px; bottom: 10px; display: flex; gap: 4px; z-index: 9; }
-.map-legend { position: absolute; right: 10px; bottom: 10px; z-index: 9; }
+.cmp-table th { font-size: 10.5px; color: var(--muted); background: var(--surface-2); }
+.toast { position: fixed; left: 50%; bottom: 18px; transform: translateX(-50%); z-index: 80; background: var(--accent); color: #04221f; font-size: 11.5px; font-weight: 600; padding: 7px 12px; border-radius: 8px; }
 
 @media (max-width: 1180px) {
   .rail-left { width: 244px; }
@@ -440,42 +462,41 @@ html[data-theme="light"] .legend { background: rgba(255, 255, 255, 0.95); color:
   html, body { height: auto; min-height: 100%; overflow-x: hidden; }
   body { overflow-y: auto; }
   .app { height: auto; min-height: 100vh; }
-  .topbar { position: sticky; top: 0; padding: 7px 9px; gap: 7px; flex-wrap: wrap; }
-  .brand { flex: 1 1 150px; }
-  .brand-text strong { font-size: 12.5px; white-space: normal; }
-  .logo { height: 22px; max-width: 132px; }
-  .kpis { order: 3; flex: 1 1 100%; width: 100%; min-width: 100%; flex-wrap: wrap; gap: 4px; }
-  .kpi { padding: 3px 7px; }
+  .topbar { position: sticky; top: 0; padding: 6px 8px; gap: 6px; flex-wrap: wrap; }
+  .brand { flex: 0 1 auto; min-width: 0; }
+  .brand-text strong { font-size: 11.5px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .logo { height: 20px; max-width: 104px; }
+  .kpis { order: 3; flex: 1 1 100%; width: 100%; min-width: 0; flex-wrap: nowrap; gap: 4px; overflow-x: auto; padding-bottom: 1px; }
+  .kpi { padding: 3px 7px; flex-shrink: 0; }
   .kpi b { font-size: 12px; }
-  .top-actions { margin-left: auto; }
+  .top-actions { margin-left: auto; flex-wrap: nowrap; }
+  .top-actions .btn, .seg button { padding: 4px 7px; font-size: 10.5px; }
   .shell { flex-direction: column; overflow: visible; }
-  .stage { order: -1; height: 52vh; min-height: 320px; flex: none; border-bottom: 1px solid var(--border); }
+  .stage { order: -1; flex: none; border-bottom: 1px solid var(--border); }
+  .map-canvas-wrap { height: 54vh; min-height: 340px; flex: none; }
+  .map-toolbar { padding: 5px 7px; gap: 4px; }
+  .mini-select { flex: 1 1 40%; max-width: none; font-size: 10px; }
+  .jumps { margin-left: 0; }
+  .mini { padding: 3px 6px; font-size: 9.5px; }
+  .band { font-size: 9.5px; padding: 3px 8px; }
+  .map-legend-bar { gap: 8px; padding: 5px 7px; font-size: 9.5px; }
+  .ramp { width: 72px; }
   .rail-left, .rail-right { width: 100%; max-width: 100%; min-width: 0; border-left: 0; border-right: 0; border-top: 1px solid var(--border); }
   .rail-left { overflow: visible; }
   .rail-right { min-height: 240px; }
   .rail-body { max-height: 64vh; }
-  .map-top { top: 7px; left: 7px; right: 7px; max-width: none; }
-  .map-tools { max-width: 100%; }
-  .mini-select { flex: 1 1 40%; max-width: none; font-size: 10px; }
-  .zoom-hud { top: 47px; right: 7px; max-width: calc(100vw - 14px); }
-  .jumps { max-width: 66vw; }
-  .mini { padding: 3px 6px; font-size: 9.5px; }
-  .band { font-size: 9.5px; padding: 3px 8px; }
-  .legend { left: 7px; bottom: 8px; width: 178px; padding: 5px 7px; font-size: 9px; }
-  .legend-row { gap: 3px; }
   .compare { position: sticky; bottom: 0; }
 }
 
 @media (max-width: 480px) {
   .topbar { gap: 5px; }
-  .brand-text strong { font-size: 11.5px; }
-  .kpi-lbl { font-size: 8px; letter-spacing: 0.02em; }
+  .brand-text strong { font-size: 11px; }
+  .kpi-lbl { font-size: 9px; }
   .kpi { gap: 3px; padding: 3px 6px; }
   .kpi-sub { font-size: 9px; }
-  .map-tools { gap: 3px; padding: 4px; }
-  .jumps { max-width: 64vw; }
-  .legend { width: 164px; }
-  .legend-ticks { display: none; }
+  .map-toolbar { gap: 3px; padding: 4px 6px; }
+  .map-legend-bar { gap: 6px; font-size: 9px; }
+  .ramp { width: 56px; }
   .facts { grid-template-columns: 1fr; }
   .modal { max-height: 92vh; }
 }
@@ -494,7 +515,7 @@ html[data-theme="light"] .legend { background: rgba(255, 255, 255, 0.95); color:
       </div>
     </div>
     <div class="kpis" id="kpis">
-      <div class="kpi"><span class="kpi-lbl" data-i18n="parks">Parks</span><b id="kpiParks">0</b><span class="kpi-sub" id="kpiParksTotal">/ 0</span></div>
+      <div class="kpi"><span class="kpi-lbl" id="kpiParksLabel">Key parks</span><b id="kpiParks">0</b><span class="kpi-sub" id="kpiParksTotal">/ 811</span></div>
       <div class="kpi"><span class="kpi-lbl" data-i18n="factories">Factories</span><b id="kpiFactories">0</b></div>
       <div class="kpi"><span class="kpi-lbl" data-i18n="area_ha">Area</span><b id="kpiArea">0</b><span class="kpi-sub">ha</span></div>
       <div class="kpi"><span class="kpi-lbl" data-i18n="high_fit">High fit</span><b id="kpiHigh">0</b></div>
@@ -514,6 +535,15 @@ html[data-theme="light"] .legend { background: rgba(255, 255, 255, 0.95); color:
       <div class="rail-head">
         <strong data-i18n="filters">Filters</strong>
         <button class="link" id="resetLink" type="button" data-i18n="reset">Reset</button>
+      </div>
+
+      <div class="fgroup scope-group">
+        <div class="flabel" data-i18n="scope_label">Park scope</div>
+        <div class="seg scope-seg" id="scopeSeg" role="group" aria-label="Park scope">
+          <button type="button" data-scope="key" id="scopeKeyBtn" class="active">Key targets</button>
+          <button type="button" data-scope="all" id="scopeAllBtn">All 811</button>
+        </div>
+        <div class="scope-note" id="scopeNote"></div>
       </div>
 
       <div class="fgroup">
@@ -565,47 +595,46 @@ html[data-theme="light"] .legend { background: rgba(255, 255, 255, 0.95); color:
       </div>
     </aside>
 
-    <main class="stage" id="stage">
-      <canvas id="mapCanvas" aria-label="Vietnam industrial park map"></canvas>
-      <div class="map-top">
-        <div class="map-card map-tools">
-          <select id="metricSel" class="mini-select" aria-label="Choropleth metric">
-            <option value="count" data-i18n="metric_count">Parks</option>
-            <option value="area" data-i18n="metric_area">Area ha</option>
-            <option value="occ" data-i18n="metric_occ">Occupancy %</option>
-            <option value="highfit" data-i18n="metric_high">High Fit</option>
-            <option value="factories" data-i18n="metric_fact">Factories</option>
-          </select>
-          <select id="animSel" class="mini-select" aria-label="Animation">
-            <option value="off" data-i18n="anim_off">Animation: Off</option>
-            <option value="pipeline" data-i18n="anim_pipeline">Pipeline</option>
-            <option value="brands" data-i18n="anim_brands">Brands</option>
-            <option value="power" data-i18n="anim_power">Power</option>
-          </select>
-        </div>
-      </div>
-      <div class="zoom-hud">
-        <span class="band" id="bandPill">Band 1: Country</span>
+    <main class="stage map-stage" id="stage">
+      <div class="map-toolbar">
+        <select id="metricSel" class="mini-select" aria-label="Choropleth metric">
+          <option value="count" data-i18n="metric_count">Parks</option>
+          <option value="area" data-i18n="metric_area">Area ha</option>
+          <option value="occ" data-i18n="metric_occ">Occupancy %</option>
+          <option value="highfit" data-i18n="metric_high">High Fit</option>
+          <option value="factories" data-i18n="metric_fact">Factories</option>
+        </select>
+        <select id="animSel" class="mini-select" aria-label="Animation">
+          <option value="off" data-i18n="anim_off">Animation: Off</option>
+          <option value="pipeline" data-i18n="anim_pipeline">Pipeline</option>
+          <option value="brands" data-i18n="anim_brands">Brands</option>
+          <option value="power" data-i18n="anim_power">Power</option>
+        </select>
         <div class="jumps">
           <button class="mini" type="button" data-jump="vn" data-i18n="jump_vn">VN</button>
-          <button class="mini" type="button" data-jump="north" data-i18n="jump_north">North Hub</button>
-          <button class="mini" type="button" data-jump="south" data-i18n="jump_south">South Hub</button>
+          <button class="mini" type="button" data-jump="north" data-i18n="jump_north">North</button>
+          <button class="mini" type="button" data-jump="south" data-i18n="jump_south">South</button>
           <button class="mini" type="button" data-jump="central" data-i18n="jump_central">Central</button>
-          <button class="mini sq" type="button" id="zoomIn" aria-label="Zoom in">+</button>
-          <button class="mini sq" type="button" id="zoomOut" aria-label="Zoom out">&minus;</button>
+        </div>
+        <span class="band" id="bandPill">Band 1: Country</span>
+      </div>
+      <div class="map-canvas-wrap">
+        <canvas id="mapCanvas" aria-label="Vietnam industrial park map"></canvas>
+        <div id="mapTooltip" class="map-tooltip hidden"></div>
+        <div class="map-zoom">
+          <button class="zoom-btn" type="button" id="zoomIn" aria-label="Zoom in">+</button>
+          <button class="zoom-btn" type="button" id="zoomOut" aria-label="Zoom out">&minus;</button>
         </div>
       </div>
-      <div class="legend" id="legend">
-        <div class="legend-title" data-i18n="legend">Legend</div>
-        <div class="ramp" id="legendRamp"></div>
-        <div class="legend-ticks"><span data-i18n="low">Low</span><span data-i18n="high">High</span></div>
-        <div class="legend-row"><i class="dot high"></i><span data-i18n="tier_high">High fit</span><i class="dot medium"></i><span data-i18n="tier_medium">Medium</span><i class="dot low"></i><span data-i18n="tier_low">Low</span></div>
-        <div class="legend-row"><i class="diamond"></i><span data-i18n="exact_gps">Exact GPS</span><i class="halo"></i><span data-i18n="centroid_short">Province centroid</span></div>
-      </div>
-      <div id="mapTooltip" class="map-tooltip hidden"></div>
       <div class="map-fallback hidden" id="mapFallback">
         <b data-i18n="fallback_title">Map engine could not load</b>
         <span data-i18n="fallback_body">Reload the page to retry the bundled canvas engine.</span>
+      </div>
+      <div class="map-legend-bar" id="legend">
+        <span class="legend-title" data-i18n="legend">Legend</span>
+        <span class="legend-item legend-ramp-wrap"><span class="ramp" id="legendRamp"></span><span class="legend-ticks"><span data-i18n="low">Low</span><span aria-hidden="true"> — </span><span data-i18n="high">High</span></span></span>
+        <span class="legend-item"><i class="dot high"></i><span data-i18n="high">High</span><i class="dot medium"></i><span data-i18n="tier_medium">Medium</span><i class="dot low"></i><span data-i18n="tier_low">Low</span></span>
+        <span class="legend-item"><i class="diamond"></i><span data-i18n="exact_gps">Exact GPS</span><i class="halo"></i><span data-i18n="centroid_short">Province centroid</span></span>
       </div>
     </main>
 
@@ -662,6 +691,31 @@ window.__IMW_DATA__ = (function () {
 
   function invMercY(my) {
     return (2 * Math.atan(Math.exp(my)) - Math.PI / 2) * (180 / Math.PI);
+  }
+
+  function geoBBoxOf(features) {
+    var box = null;
+    function visit(coords) {
+      if (!coords || typeof coords !== "object") return;
+      if (typeof coords[0] === "number" && typeof coords[1] === "number") {
+        if (isFinite(coords[0]) && isFinite(coords[1])) {
+          if (!box) box = { minLon: coords[0], maxLon: coords[0], minLat: coords[1], maxLat: coords[1] };
+          else {
+            if (coords[0] < box.minLon) box.minLon = coords[0];
+            if (coords[0] > box.maxLon) box.maxLon = coords[0];
+            if (coords[1] < box.minLat) box.minLat = coords[1];
+            if (coords[1] > box.maxLat) box.maxLat = coords[1];
+          }
+        }
+        return;
+      }
+      for (var i = 0; i < coords.length; i++) visit(coords[i]);
+    }
+    for (var f = 0; f < (features || []).length; f++) {
+      var geom = features[f] && features[f].geometry;
+      if (geom && geom.coordinates) visit(geom.coordinates);
+    }
+    return box;
   }
 
   function haversineKm(lat1, lon1, lat2, lon2) {
@@ -789,9 +843,9 @@ window.__IMW_DATA__ = (function () {
     this.dark = this.opts.darkMode !== false; this.t = THEMES[this.dark ? "dark" : "light"]; this.cam = { lat: 16.0, lon: 106.0, z: 1.0 };
     this.parks = []; this.allParks = this.parks; this.metric = "count"; this.anim = "off"; this.selectedParkId = null; this.selectedProv = null;
     this.compareIds = new Set(); this.bloomStackKey = null; this.radius = null; this.drawMode = false; this.animPhase = 0; this.hitTargets = []; this.stats = {};
-    this.maxVal = 1; this.w = 640; this.h = 420; this.dpr = 1; this.destroyed = false; this._raf = null; this._animT0 = 0; this._tweenRaf = null; this._wheelTimer = null;
+    this.maxVal = 1; this.w = 640; this.h = 420; this.dpr = 1; this.destroyed = false; this._raf = null; this._animT0 = 0; this._tweenRaf = null; this._wheelTimer = null; this._fitView = true;
     this._hover = null; this._hoverKey = ""; this._drag = { active: false, moved: false, x0: 0, y0: 0, cam: null, draw: null };
-    this._cacheGeo(); this._buildTooltip(); this._bind(); this.resize(); this._render();
+    this._cacheGeo(); var fc0 = this._fitCenter(); this.cam = { lat: fc0.lat, lon: fc0.lon, z: 1.0 }; this._fitView = true; this._buildTooltip(); this._bind(); this.resize(); this._render();
   }
   /* ---------- geometry cache ---------- */
 
@@ -824,7 +878,7 @@ window.__IMW_DATA__ = (function () {
   };
 
   IMWMap.prototype._cacheGeo = function () {
-    var feats = (this.geo && this.geo.features) || []; this.features = feats; this.featByName = {};
+    var feats = (this.geo && this.geo.features) || []; this.features = feats; this.featByName = {}; this._geoBBox = geoBBoxOf(feats);
     for (var i = 0; i < feats.length; i++) {
       var f = feats[i]; var name = this._featName(f); var props = f.properties || {};
       var lab = props.lab || props.label || props.centroid || props.center;
@@ -835,9 +889,21 @@ window.__IMW_DATA__ = (function () {
   };
   /* ---------- camera / projection ---------- */
 
+  IMWMap.prototype._fitCenter = function () {
+    var b = this._geoBBox;
+    var minLon = b ? b.minLon : VN.minLon; var maxLon = b ? b.maxLon : VN.maxLon;
+    var minLat = b ? b.minLat : VN.minLat; var maxLat = b ? b.maxLat : VN.maxLat;
+    return { lon: (minLon + maxLon) / 2, lat: invMercY((mercY(minLat) + mercY(maxLat)) / 2) };
+  };
+
   IMWMap.prototype._baseScale = function () {
-    var yMin = mercY(VN.minLat); var yMax = mercY(VN.maxLat); var sx = (this.w * 0.78) / ((VN.maxLon - VN.minLon) * (Math.PI / 180));
-    var sy = (this.h * 0.88) / (yMax - yMin); return Math.min(sx, sy);
+    var b = this._geoBBox;
+    var minLon = b ? b.minLon : VN.minLon; var maxLon = b ? b.maxLon : VN.maxLon;
+    var minLat = b ? b.minLat : VN.minLat; var maxLat = b ? b.maxLat : VN.maxLat;
+    var mercW = ((maxLon - minLon) * Math.PI) / 180; var mercH = mercY(maxLat) - mercY(minLat);
+    var availW = this.w * 0.84; var availH = this.h * 0.84;
+    var sx = mercW > 0 ? availW / mercW : Infinity; var sy = mercH > 0 ? availH / mercH : Infinity;
+    var s = Math.min(sx, sy); return isFinite(s) && s > 0 ? s : 1;
   };
 
   IMWMap.prototype.project = function (lon, lat) {
@@ -942,18 +1008,24 @@ window.__IMW_DATA__ = (function () {
     if (prevW > 0 && dpr > 1 && Math.abs(cssW - prevW) < 1.5) cssW = prevW / this.dpr; this.w = Math.max(240, Math.round(cssW)); this.h = Math.max(200, Math.round(cssH));
     this.dpr = dpr; var bw = Math.round(this.w * dpr); var bh = Math.round(this.h * dpr);
     if (this.canvas.width !== bw || this.canvas.height !== bh) { this.canvas.width = bw; this.canvas.height = bh; }
-    this.ctx.setTransform(dpr, 0, 0, dpr, 0, 0); this._render();
+    this.ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    if (this._fitView) { var fc = this._fitCenter(); this.cam.lat = fc.lat; this.cam.lon = fc.lon; this.cam.z = 1.0; }
+    this._render();
   };
 
   IMWMap.prototype.zoomTo = function (lat, lon, z) {
     var la = num(lat); var lo = num(lon);
-    if (la == null || lo == null) return; this._cancelTween(); this.cam.lat = clamp(la, 7.5, 24.5); this.cam.lon = clamp(lo, 100.5, 112.5);
+    if (la == null || lo == null) return; this._cancelTween(); this._fitView = false; this.cam.lat = clamp(la, 7.5, 24.5); this.cam.lon = clamp(lo, 100.5, 112.5);
     this.cam.z = clamp(num(z) == null ? this.cam.z : num(z), 0.85, 12); this._render(); this._emitViewport();
   };
 
-  IMWMap.prototype.resetView = function () {
-    this._cancelTween(); this.cam = { lat: 16.0, lon: 106.0, z: 1.0 };
+  IMWMap.prototype.fitVietnam = function () {
+    this._cancelTween(); var fc = this._fitCenter(); this.cam = { lat: fc.lat, lon: fc.lon, z: 1.0 }; this._fitView = true;
     this.bloomStackKey = null; this._render(); this._emitViewport();
+  };
+
+  IMWMap.prototype.resetView = function () {
+    this.fitVietnam();
   };
 
   IMWMap.prototype.zoomBy = function (factor) {
@@ -980,7 +1052,7 @@ window.__IMW_DATA__ = (function () {
   };
 
   IMWMap.prototype._flyTo = function (lat, lon, z, ms) {
-    this._cancelTween(); var from = { lat: this.cam.lat, lon: this.cam.lon, z: this.cam.z };
+    this._cancelTween(); this._fitView = false; var from = { lat: this.cam.lat, lon: this.cam.lon, z: this.cam.z };
     var to = { lat: clamp(lat, 7.5, 24.5), lon: clamp(lon, 100.5, 112.5), z: clamp(z, 0.85, 12) };
     var self = this; var t0 = 0; var dur = ms || 600;
     function step(ts) {
@@ -1001,7 +1073,7 @@ window.__IMW_DATA__ = (function () {
 
   IMWMap.prototype._zoomAt = function (x, y, factor) {
     var z = clamp(this.cam.z * factor, 0.85, 12);
-    if (Math.abs(z - this.cam.z) < 1e-6) return; var geo = this.unproject(x, y); this.cam.z = z; var s = this._baseScale() * z;
+    if (Math.abs(z - this.cam.z) < 1e-6) return; this._fitView = false; var geo = this.unproject(x, y); this.cam.z = z; var s = this._baseScale() * z;
     this.cam.lon = clamp(geo[0] - ((x - this.w / 2) / s) * (180 / Math.PI), 100.5, 112.5);
     this.cam.lat = clamp(invMercY(mercY(geo[1]) + (y - this.h / 2) / s), 7.5, 24.5); this._render();
   };
@@ -1278,7 +1350,7 @@ window.__IMW_DATA__ = (function () {
       }
       if (d.cam) {
         var scale = this._baseScale() * d.cam.z; var dLon = (((pt.x - d.x0) / scale) * 180) / Math.PI; var my = mercY(d.cam.lat) + (pt.y - d.y0) / scale;
-        this.cam.lon = clamp(d.cam.lon - dLon, 100.5, 112.5); this.cam.lat = clamp(invMercY(my), 7.5, 24.5); this._render();
+        this.cam.lon = clamp(d.cam.lon - dLon, 100.5, 112.5); this.cam.lat = clamp(invMercY(my), 7.5, 24.5); this._fitView = false; this._render();
       }
       return;
     }
@@ -1415,6 +1487,12 @@ window.__IMW_DATA__ = (function () {
     if (ha == null) return "n/a"; return ha >= 1000 ? (ha / 1000).toFixed(1) + "k ha" : Math.round(ha) + " ha";
   }
 
+  function bubbleRadiusFor(valRatio, w) {
+    var minR = w < 600 ? 5.5 : 6.5; var maxR = w < 600 ? 11.5 : 14.5;
+    var t = clamp(Math.sqrt(clamp(valRatio || 0, 0, 1)), 0, 1);
+    return clamp(minR + (maxR - minR) * t, minR, maxR);
+  }
+
   function groupStacks(parks) {
     var groups = {};
     var order = [];
@@ -1478,37 +1556,72 @@ window.__IMW_DATA__ = (function () {
       if (this.compareIds.has(this._parkId(p))) s.cmp = true; var plat = num(p.lat); var plon = num(p.lon);
       if (plat != null && plon != null) { s.latSum += plat; s.lonSum += plon; s.geoN++; }
     }
+    var entries = [];
     for (var key in agg) {
-      if (!Object.prototype.hasOwnProperty.call(agg, key)) continue; var st = agg[key]; var f = this._featForProv(key);
-      var c = f && f.__imwC ? f.__imwC : st.geoN ? { lon: st.lonSum / st.geoN, lat: st.latSum / st.geoN } : null;
-      if (!c) continue; var xy = this.project(c.lon, c.lat);
-      if (xy[0] < -30 || xy[0] > this.w + 30 || xy[1] < -30 || xy[1] > this.h + 30) continue; var r = Math.min(26, 7 + Math.sqrt(st.count) * 2.6);
-      var isSel = this.selectedProv === key; var isHov = this._hover && this._hover.kind === "province" && this._hover.item.name === key;
+      if (!Object.prototype.hasOwnProperty.call(agg, key)) continue;
+      var st0 = agg[key]; var f0 = self._featForProv(key);
+      var c0 = f0 && f0.__imwC ? f0.__imwC : st0.geoN ? { lon: st0.lonSum / st0.geoN, lat: st0.latSum / st0.geoN } : null;
+      if (!c0) continue;
+      var xy0 = this.project(c0.lon, c0.lat);
+      if (xy0[0] < -30 || xy0[0] > this.w + 30 || xy0[1] < -30 || xy0[1] > this.h + 30) continue;
+      var eng = self.stats ? self.stats[key] : null; var val;
+      if (eng && self._metricVal) val = self._metricVal(eng);
+      else if (self.metric === "area") val = st0.area;
+      else if (self.metric === "occ") val = st0.occN ? st0.occSum / st0.occN : 0;
+      else if (self.metric === "highfit") val = st0.highfit;
+      else val = st0.count;
+      entries.push({ key: key, st: st0, x: xy0[0], y: xy0[1], val: val || 0 });
+    }
+    entries.sort(function (a, b) {
+      return (b.val - a.val) || (b.st.count - a.st.count) || (a.key < b.key ? -1 : a.key > b.key ? 1 : 0);
+    });
+    var maxV = 0;
+    for (var m = 0; m < entries.length; m++) if (entries[m].val > maxV) maxV = entries[m].val;
+    if (!(maxV > 0)) maxV = 1;
+    var placed = [];
+    for (var e = 0; e < entries.length; e++) {
+      var en = entries[e]; var st = en.st; var key2 = en.key;
+      var r = bubbleRadiusFor(en.val / maxV, this.w);
+      var isSel = this.selectedProv === key2;
+      var isHov = this._hover && this._hover.kind === "province" && this._hover.item.name === key2;
+      var item = {
+        name: key2,
+        prov34: key2,
+        count: st.count,
+        area: st.area,
+        occ: st.occN ? st.occSum / st.occN : null,
+        highfit: st.highfit
+      };
+      var collides = false;
+      for (var p = 0; p < placed.length; p++) {
+        var pl = placed[p];
+        if (Math.hypot(en.x - pl.x, en.y - pl.y) < pl.r + r + 3) { collides = true; break; }
+      }
+      if (collides) {
+        ctx.beginPath(); ctx.arc(en.x, en.y, 3, 0, Math.PI * 2);
+        ctx.fillStyle = isSel || isHov ? t.amber : dark ? "rgba(20,184,166,0.45)" : "rgba(15,118,110,0.45)";
+        ctx.fill(); ctx.strokeStyle = dark ? "#0b1220" : "#ffffff"; ctx.lineWidth = 1; ctx.stroke();
+        this.hitTargets.push({ kind: "province", item: item, x: en.x, y: en.y, r: 6 });
+        continue;
+      }
+      placed.push({ x: en.x, y: en.y, r: r });
       if (st.cmp) {
-        ctx.beginPath(); ctx.arc(xy[0], xy[1], r + 6, 0, Math.PI * 2); ctx.strokeStyle = t.amber; ctx.lineWidth = 1.4; ctx.setLineDash([4, 3]); ctx.stroke();
+        ctx.beginPath(); ctx.arc(en.x, en.y, r + 3.5, 0, Math.PI * 2); ctx.strokeStyle = t.amber; ctx.lineWidth = 1; ctx.setLineDash([4, 3]); ctx.stroke();
         ctx.setLineDash([]);
       }
-      ctx.beginPath(); ctx.arc(xy[0], xy[1], isHov ? r + 2 : r, 0, Math.PI * 2);
-      ctx.fillStyle = isSel || isHov ? t.amber : dark ? "rgba(20,184,166,0.88)" : "rgba(15,118,110,0.86)"; ctx.fill(); ctx.strokeStyle = dark ? "#0b1220" : "#ffffff";
-      ctx.lineWidth = 1.6; ctx.stroke(); ctx.fillStyle = "#ffffff"; ctx.font = "700 " + (st.count > 99 ? 9.5 : 11) + "px " + FONT_MONO; ctx.textAlign = "center";
-      ctx.textBaseline = "middle"; ctx.fillText(String(st.count), xy[0], xy[1] + 0.5);
-      if (isSel) {
-        ctx.fillStyle = t.amber; ctx.font = "700 9px " + FONT_SANS; ctx.textBaseline = "top"; ctx.fillText(String(key).toUpperCase(), xy[0], xy[1] + r + 4);
+      ctx.beginPath(); ctx.arc(en.x, en.y, r, 0, Math.PI * 2);
+      ctx.fillStyle = isSel || isHov ? t.amber : dark ? "rgba(20,184,166,0.92)" : "rgba(15,118,110,0.92)";
+      ctx.fill(); ctx.strokeStyle = dark ? "#0b1220" : "#ffffff"; ctx.lineWidth = 1; ctx.stroke();
+      if (r >= 8.5) {
+        var fs = clamp(r * 0.82, 8, 10.5);
+        if (st.count > 99) fs = Math.min(fs, 9);
+        ctx.fillStyle = isSel ? "#111827" : "#ffffff"; ctx.font = "700 " + fs.toFixed(1) + "px " + FONT_MONO; ctx.textAlign = "center";
+        ctx.textBaseline = "middle"; ctx.fillText(String(st.count), en.x, en.y + 0.5);
       }
-      this.hitTargets.push({
-        kind: "province",
-        item: {
-          name: key,
-          prov34: key,
-          count: st.count,
-          area: st.area,
-          occ: st.occN ? st.occSum / st.occN : null,
-          highfit: st.highfit
-        },
-        x: xy[0],
-        y: xy[1],
-        r: r + 3
-      });
+      if (isSel) {
+        ctx.fillStyle = t.amber; ctx.font = "700 9px " + FONT_SANS; ctx.textBaseline = "top"; ctx.fillText(String(key2).toUpperCase(), en.x, en.y + r + 4);
+      }
+      this.hitTargets.push({ kind: "province", item: item, x: en.x, y: en.y, r: r + 2 });
     }
   };
 
@@ -1646,10 +1759,16 @@ window.__IMW_DATA__ = (function () {
         s.count++; var la = num(p.lat); var lo = num(p.lon);
         if (la != null && lo != null) { s.latSum += la; s.lonSum += lo; s.n++; }
       }
+      var maxPulse = 0;
+      for (var pk in agg) {
+        if (!Object.prototype.hasOwnProperty.call(agg, pk)) continue;
+        if (agg[pk].count > maxPulse) maxPulse = agg[pk].count;
+      }
+      if (!(maxPulse > 0)) maxPulse = 1;
       for (var key in agg) {
         if (!Object.prototype.hasOwnProperty.call(agg, key)) continue; var st = agg[key]; var f = this._featForProv(key);
         var c = f && f.__imwC ? f.__imwC : st.n ? { lon: st.lonSum / st.n, lat: st.latSum / st.n } : null;
-        if (!c) continue; var xy = this.project(c.lon, c.lat); var bubbleR = Math.min(26, 7 + Math.sqrt(st.count) * 2.6); ring(xy[0], xy[1], bubbleR + 2);
+        if (!c) continue; var xy = this.project(c.lon, c.lat); var bubbleR = bubbleRadiusFor(st.count / maxPulse, this.w); ring(xy[0], xy[1], bubbleR + 2);
       }
       return;
     }
@@ -1684,11 +1803,11 @@ window.__IMW_DATA__ = (function () {
 
   var I18N = {
     en: {
-      brand_title: "Vietnam Industrial Parks", brand_sub: "{parks} parks · {factories} factories", parks: "Parks", factories: "Factories", area_ha: "Area", high_fit: "High fit",
+      brand_title: "Vietnam Industrial Parks", brand_sub: "{parks} parks · {factories} factories", parks: "Parks", factories: "Factories", area_ha: "Area", high_fit: "High fit", scope_label: "Park scope", scope_key: "Key targets", scope_all: "All {n}", scope_note_key: "{n} of {t} parks", scope_note_all: "All {t} parks", kpi_key: "Key parks", kpi_all: "Parks",
       reset: "Reset", filters: "Filters", search: "Search", search_ph: "Park, factory, MST, brand, province", quick: "Quick filters", tier: "Score tier", region: "Region", province: "Province", province_all: "All provinces",
       power_l: "Power seller", owner_group_l: "Owner group", brand: "Brand", sector_l: "Sector", min_area: "Min area", privacy_note: "Contacts excluded. Parks and factories only.", built: "Built {date}",
       metric_count: "Parks", metric_area: "Area ha", metric_occ: "Occupancy %", metric_high: "High Fit", metric_fact: "Factories", anim_off: "Animation: Off", anim_pipeline: "Pipeline", anim_brands: "Brands", anim_power: "Power",
-      jump_vn: "VN", jump_north: "North Hub", jump_south: "South Hub", jump_central: "Central", band1: "Band 1: Country ({z}×)", band2: "Band 2: Corridor ({z}×)", band3: "Band 3: Sub-Province ({z}×)",
+      jump_vn: "VN", jump_north: "North", jump_south: "South", jump_central: "Central", band1: "Band 1: Country ({z}×)", band2: "Band 2: Corridor ({z}×)", band3: "Band 3: Sub-Province ({z}×)",
       legend: "Legend", low: "Low", high: "High", tier_high: "High fit", tier_medium: "Medium", tier_low: "Low",
       exact_gps: "Exact GPS", centroid_short: "Province centroid", fallback_title: "Map engine could not load", fallback_body: "Reload the page to retry the bundled canvas engine.",
       compare_title: "Compare parks", theme_light: "Light", theme_dark: "Dark", draw_radius: "Draw Radius", clear_radius: "Clear Radius ({km} km)",
@@ -1704,7 +1823,7 @@ window.__IMW_DATA__ = (function () {
       compare_need: "Pick at least two parks.", compare_max: "Compare up to 3 parks.", tooltip_prov: "{n} parks · {ha} ha", tooltip_stack: "{n} parks at this location"
     },
     vi: {
-      brand_title: "Khu công nghiệp Việt Nam", brand_sub: "{parks} KCN · {factories} nhà máy", parks: "KCN", factories: "Nhà máy", area_ha: "Diện tích", high_fit: "Điểm cao",
+      brand_title: "Khu công nghiệp Việt Nam", brand_sub: "{parks} KCN · {factories} nhà máy", parks: "KCN", factories: "Nhà máy", area_ha: "Diện tích", high_fit: "Điểm cao", scope_label: "Phạm vi KCN", scope_key: "KCN trọng điểm", scope_all: "Tất cả {n}", scope_note_key: "{n} / {t} KCN", scope_note_all: "Tất cả {t} KCN", kpi_key: "KCN trọng điểm", kpi_all: "KCN",
       reset: "Đặt lại", filters: "Bộ lọc", search: "Tìm kiếm", search_ph: "KCN, nhà máy, MST, thương hiệu, tỉnh", quick: "Lọc nhanh", tier: "Nhóm điểm", region: "Vùng", province: "Tỉnh/thành", province_all: "Mọi tỉnh/thành",
       power_l: "Đơn vị bán điện", owner_group_l: "Nhóm chủ sở hữu", brand: "Thương hiệu", sector_l: "Ngành", min_area: "Diện tích tối thiểu",
       privacy_note: "Không gồm liên hệ. Chỉ có KCN và nhà máy.", built: "Tạo ngày {date}", metric_count: "KCN", metric_area: "Diện tích (ha)", metric_occ: "Tỷ lệ lấp đầy (%)",
@@ -1728,7 +1847,7 @@ window.__IMW_DATA__ = (function () {
   };
 
   var state = {
-    lang: "en", theme: "dark", tab: "parks", q: "", chips: {}, tier: "All",
+    lang: "en", theme: "dark", tab: "parks", scope: "key", q: "", chips: {}, tier: "All",
     region: "All", province: "", power: "", owner: "", brand: "", sector: "",
     minArea: 0, radius: null, sort: "fit", metric: "count", anim: "off",
     limit: 120, detail: null, compare: [], filteredParks: [], filteredFacs: [],
@@ -1842,6 +1961,7 @@ window.__IMW_DATA__ = (function () {
     BY_ID[p.park_id] = p;
   });
   FACTORIES.forEach(function (f) { f._park = BY_ID[f.park_id] || null; });
+  var KEY_COUNT = PARKS.filter(isKeyTargetPark).length;
 
   var FACETS = { province: [], power: [], owner: [], brand: [], sector: [] };
   function countBy(mapObj, key) { mapObj[key] = (mapObj[key] || 0) + 1; }
@@ -1887,6 +2007,8 @@ window.__IMW_DATA__ = (function () {
   function parkHasSector(p, sector) {
     return p._factList.some(function (f) { return f._sector === sector; });
   }
+  function isKeyTargetPark(p) { return p.pipeline_status === "Active" || p.pipeline_status === "Prospect" ||
+    p.power_seller === "Park-retailed" || p.score_tier === "High" || p.score_tier === "Medium" || Number(p.brand_count || 0) > 0; }
   function chipPass(p) {
     if (state.chips.active && p.pipeline_status !== "Active") return false;
     if (state.chips.pr && p.power_seller !== "Park-retailed") return false;
@@ -1897,6 +2019,7 @@ window.__IMW_DATA__ = (function () {
     return true;
   }
   function passPark(p) {
+    if (state.scope === "key" && !isKeyTargetPark(p)) return false;
     if (state.tier !== "All" && p.score_tier !== state.tier) return false;
     if (state.region !== "All" && p.region !== state.region) return false;
     if (state.province && p._prov34 !== state.province) return false;
@@ -1960,11 +2083,18 @@ window.__IMW_DATA__ = (function () {
   function renderKpis(parks, facs) {
     var area = 0, high = 0;
     parks.forEach(function (p) { area += num(p.area_ha) || 0; if (p.score_tier === "High") high++; });
+    if (el("kpiParksLabel")) el("kpiParksLabel").textContent = state.scope === "key" ? t("kpi_key") : t("kpi_all");
+    if (el("scopeNote")) el("scopeNote").textContent = state.scope === "key" ? tf("scope_note_key", { n: fmt(KEY_COUNT, 0), t: fmt(PARKS.length, 0) }) : tf("scope_note_all", { t: fmt(PARKS.length, 0) });
     el("kpiParks").textContent = fmt(parks.length, 0);
     el("kpiParksTotal").textContent = "/ " + fmt(PARKS.length, 0);
     el("kpiFactories").textContent = fmt(facs.length, 0);
     el("kpiArea").textContent = shortCount(area);
     el("kpiHigh").textContent = fmt(high, 0);
+  }
+  function renderScope() {
+    if (!el("scopeKeyBtn") || !el("scopeAllBtn")) return;
+    el("scopeKeyBtn").classList.toggle("active", state.scope === "key"); el("scopeAllBtn").classList.toggle("active", state.scope !== "key");
+    el("scopeKeyBtn").textContent = t("scope_key"); el("scopeAllBtn").textContent = tf("scope_all", { n: fmt(PARKS.length, 0) });
   }
   function renderChips() {
     var defs = [["active", t("chip_active")], ["pr", t("chip_pr")], ["high", t("chip_high")],
@@ -1979,18 +2109,15 @@ window.__IMW_DATA__ = (function () {
       '">' + esc(label) + '<span class="n">' + fmt(count, 0) + "</span></button>";
   }
   function renderPills() {
-    var tierCounts = { All: PARKS.length, High: 0, Medium: 0, Low: 0 };
-    var regionCounts = { All: PARKS.length, North: 0, Central: 0, South: 0 };
-    PARKS.forEach(function (p) {
+    var baseParks = state.scope === "key" ? PARKS.filter(isKeyTargetPark) : PARKS;
+    var tierCounts = { All: baseParks.length, High: 0, Medium: 0, Low: 0 };
+    var regionCounts = { All: baseParks.length, North: 0, Central: 0, South: 0 };
+    baseParks.forEach(function (p) {
       if (tierCounts[p.score_tier] !== undefined) tierCounts[p.score_tier]++;
       if (regionCounts[p.region] !== undefined) regionCounts[p.region]++;
     });
-    el("tierPills").innerHTML = ["All", "High", "Medium", "Low"].map(function (v) {
-      return pillHTML("data-tier", v, v === "All" ? t("tier_all") : tierLabel(v), tierCounts[v], state.tier === v);
-    }).join("");
-    el("regionPills").innerHTML = ["All", "North", "Central", "South"].map(function (v) {
-      return pillHTML("data-region", v, v === "All" ? t("region_all") : regionLabel(v), regionCounts[v], state.region === v);
-    }).join("");
+    el("tierPills").innerHTML = ["All", "High", "Medium", "Low"].map(function (v) { return pillHTML("data-tier", v, v === "All" ? t("tier_all") : tierLabel(v), tierCounts[v], state.tier === v); }).join("");
+    el("regionPills").innerHTML = ["All", "North", "Central", "South"].map(function (v) { return pillHTML("data-region", v, v === "All" ? t("region_all") : regionLabel(v), regionCounts[v], state.region === v); }).join("");
   }
   function syncControls() {
     if (!el("province")) return;
@@ -2007,8 +2134,7 @@ window.__IMW_DATA__ = (function () {
     el("tabFactories").textContent = tf("factories_tab", { n: fmt(facs.length, 0) });
     [el("tabParks"), el("tabFactories")].forEach(function (node, i) {
       var active = (i === 0) === (state.tab === "parks");
-      node.classList.toggle("active", active);
-      node.setAttribute("aria-selected", active ? "true" : "false");
+      node.classList.toggle("active", active); node.setAttribute("aria-selected", active ? "true" : "false");
     });
   }
   function sortOptions() {
@@ -2304,11 +2430,11 @@ window.__IMW_DATA__ = (function () {
   /* ---------- state actions ---------- */
   function applyAll() {
     var parks = getFiltered(), facs = state.filteredFacs;
-    renderKpis(parks, facs); renderChips(); renderPills(); renderTabs(parks, facs);
+    renderKpis(parks, facs); renderScope(); renderChips(); renderPills(); renderTabs(parks, facs);
     renderSort(); syncControls(); renderRail(parks, facs); renderCompare(); syncMap();
   }
   function resetAll() {
-    state.q = ""; state.chips = {}; state.tier = "All"; state.region = "All";
+    state.scope = "key"; state.q = ""; state.chips = {}; state.tier = "All"; state.region = "All";
     state.province = ""; state.power = ""; state.owner = ""; state.brand = "";
     state.sector = ""; state.minArea = 0; state.radius = null; state.detail = null;
     state.limit = 120; state.sort = "fit"; state.tab = "parks";
@@ -2349,8 +2475,8 @@ window.__IMW_DATA__ = (function () {
     var match = /^#(park|factory)=([^&#]+)/.exec(location.hash || "");
     if (!match) return false;
     var id = decodeURIComponent(match[2]);
-    if (match[1] === "park" && BY_ID[id]) { openPark(id, focus); return true; }
-    if (match[1] === "factory" && FACT_BY_ID[id]) { openFactory(id, focus); return true; }
+    if (match[1] === "park" && BY_ID[id]) { if (state.scope === "key" && !isKeyTargetPark(BY_ID[id])) state.scope = "all"; openPark(id, focus); return true; }
+    if (match[1] === "factory" && FACT_BY_ID[id]) { var f = FACT_BY_ID[id]; if (state.scope === "key" && ((f._park && !isKeyTargetPark(f._park)) || (!f._park && !isKeyTargetPark(f)))) state.scope = "all"; openFactory(id, focus); return true; }
     return false;
   }
   function toggleCompare(id) {
@@ -2419,9 +2545,7 @@ window.__IMW_DATA__ = (function () {
   }
   /* ---------- events ---------- */
   function bindEvents() {
-    el("q").addEventListener("input", function (e) {
-      state.q = e.target.value; state.limit = 120; applyAll();
-    });
+    el("q").addEventListener("input", function (e) { state.q = e.target.value; state.limit = 120; applyAll(); });
     [["province", "province"], ["power", "power"], ["owner", "owner"],
       ["brand", "brand"], ["sector", "sector"]].forEach(function (pair) {
       var node = el(pair[0]); if (!node) return;
@@ -2448,6 +2572,8 @@ window.__IMW_DATA__ = (function () {
       var b = e.target.closest("[data-region]"); if (!b) return;
       state.region = b.getAttribute("data-region"); state.limit = 120; applyAll();
     });
+    el("scopeSeg").addEventListener("click", function (e) { var b = e.target.closest("[data-scope]"); if (!b) return;
+      state.scope = b.getAttribute("data-scope") === "all" ? "all" : "key"; state.limit = 120; applyAll(); });
     el("resetBtn").addEventListener("click", resetAll);
     el("resetLink").addEventListener("click", resetAll);
     el("radiusBtn").addEventListener("click", function () {
@@ -2553,9 +2679,7 @@ window.__IMW_DATA__ = (function () {
     updateStatic(); bindEvents(); initMap(); applyAll(); readHash(true);
     window.IMW_UI = { state: state, openPark: openPark, openFactory: openFactory, getMap: function () { return map; } };
   }
-  if (document.readyState === "loading") {
-    document.addEventListener("DOMContentLoaded", boot);
-  } else boot();
+  if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", boot); else boot();
 })();
 
 </script>
