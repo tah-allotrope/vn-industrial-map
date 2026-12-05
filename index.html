@@ -604,6 +604,7 @@ html[data-theme="light"] .badge.low { background: #cfe0ea; color: #17394c; }
           <button type="button" data-lang="vi" aria-pressed="false">VI</button>
         </div>
         <button type="button" class="theme-btn" aria-pressed="true"><span class="theme-label">Light</span></button>
+        <button type="button" class="chip is-on exact-pins-btn" data-exact-pins aria-pressed="true" data-i18n="exact_pins">Exact GPS pins</button>
         <button type="button" class="btn" id="resetBtnM" data-i18n="reset">Reset</button>
       </div>
     </aside>
@@ -622,6 +623,7 @@ html[data-theme="light"] .badge.low { background: #cfe0ea; color: #17394c; }
         <div class="seg hub-seg" role="group" aria-label="Hub jumps">
           <button type="button" data-hub="vn">VN</button><button type="button" data-hub="north">North</button><button type="button" data-hub="south">South</button><button type="button" data-hub="central">Central</button>
         </div>
+        <button type="button" class="chip is-on exact-pins-btn" data-exact-pins aria-pressed="true" data-i18n="exact_pins">Exact GPS pins</button>
         <span class="mode-badge" aria-label="Map mode">Country · Dark</span>
       </div>
       <div class="map-canvas-wrap">
@@ -720,6 +722,7 @@ window.__IMW_DATA__ = (function () {
     this._activeBasemap = null;
     this._lastViewKey = "";
     this.darkMode = this.opts.darkMode !== false;
+    this.showExactPins = this.opts.showExactPins !== false;
     this.metric = "count";
     this.parks = [];
     this.allParks = [];
@@ -888,7 +891,13 @@ window.__IMW_DATA__ = (function () {
     if (Object.prototype.hasOwnProperty.call(state, "selectedParkId")) this.selectedParkId = state.selectedParkId;
     if (state.darkMode !== undefined) this.setTheme(state.darkMode);
     if (state.basemap !== undefined) this.setBasemap(state.basemap);
+    if (state.showExactPins !== undefined) this.showExactPins = !!state.showExactPins;
     if (typeof this._refreshLayers === "function") this._refreshLayers();
+  };
+
+  IMWMap.prototype.setShowExactPins = function (show) {
+    this.showExactPins = !!show;
+    if (typeof this._refreshExactPins === "function") this._refreshExactPins();
   };
 
   IMWMap.prototype.setBasemap = function (mode) {
@@ -1418,7 +1427,7 @@ window.__IMW_DATA__ = (function () {
       try { this.leaflet.removeLayer(this._pinLayer); } catch (err) {}
       this._pinLayer = null;
     }
-    if (!this.leaflet || !global.L) return;
+    if (!this.leaflet || !global.L || this.showExactPins === false) return;
     this._ensureExactPane();
     var L = global.L;
     var group = L.layerGroup();
@@ -1491,7 +1500,7 @@ window.__IMW_DATA__ = (function () {
     en: {
       brand_title: "Vietnam Industrial Parks", phone_title: "VN Industrial Parks", brand_sub: "{parks} parks · {factories} factories · {provinces} provinces · {exact} exact-GPS sites", filters: "Filters", quick: "Quick filters", tier: "Score tier", region: "Region", province: "Province",
       power_l: "Power seller", owner_group_l: "Owner group", brand: "Brand", sector_l: "Sector", min_area: "Min area", metric: "Metric", reset: "Reset", close: "Close", more_filters: "More filters", province_list: "Province list", vietnam: "Vietnam", open_panel: "Open list", privacy: "Contacts excluded.", area_short: "Area", search_ph: "Park, factory, MST, brand, province",
-      scope_key: "Key targets ({n})", scope_all: "All {n}", base_auto: "Auto", base_sat: "Esri Satellite", base_dark: "Dark basemap", theme_light: "Light", theme_dark: "Dark", kpi_key: "Key parks", kpi_all: "Parks", factories: "Factories", total_area: "Total area ha", exact_sites: "Exact-GPS sites",
+      scope_key: "Key targets ({n})", scope_all: "All {n}", base_auto: "Auto", base_sat: "Esri Satellite", base_dark: "Dark basemap", theme_light: "Light", theme_dark: "Dark", kpi_key: "Key parks", kpi_all: "Parks", factories: "Factories", total_area: "Total area ha", exact_sites: "Exact-GPS sites", exact_pins: "Exact GPS pins",
       legend_scale: "Low — High", legend_exact: "Exact GPS ({n})", legend_note: "Zoom in for Esri Satellite · {n} province-centroid parks list on the right", sel_prov_all: "All provinces · {n} parks", showing_res: "{p} parks · {f} factories",
       tier_all: "All tiers", tier_high: "High", tier_medium: "Medium", tier_low: "Low", region_all: "All regions", province_all: "All provinces", power_all: "All power", owner_all: "All owner groups", brand_all: "All brands", sector_all: "All sectors",
       chip_pr: "Park-retailed", chip_active: "Active", chip_brands: "Has brands", chip_exact: "Exact GPS", chip_highfit: "High fit", chip_factories: "Has factories", parks_tab: "Parks ({n})", factories_tab: "Factories ({n})", sort_fit: "Fit Score", sort_area: "Area ha", sort_brands: "Brands", sort_factories: "Factories",
@@ -1506,7 +1515,7 @@ window.__IMW_DATA__ = (function () {
     vi: {
       brand_title: "Khu công nghiệp Việt Nam", phone_title: "KCN Việt Nam", brand_sub: "{parks} KCN · {factories} nhà máy · {provinces} tỉnh · {exact} điểm GPS chính xác", filters: "Bộ lọc", quick: "Lọc nhanh", tier: "Nhóm điểm", region: "Vùng", province: "Tỉnh/thành",
       power_l: "Đơn vị bán điện", owner_group_l: "Nhóm chủ sở hữu", brand: "Thương hiệu", sector_l: "Ngành", min_area: "Diện tích tối thiểu", metric: "Chỉ tiêu", reset: "Đặt lại", close: "Đóng", more_filters: "Bộ lọc thêm", province_list: "Danh sách tỉnh", vietnam: "Việt Nam", open_panel: "Mở danh sách", privacy: "Không gồm liên hệ.", area_short: "Diện tích", search_ph: "KCN, nhà máy, MST, thương hiệu, tỉnh",
-      scope_key: "Trọng điểm ({n})", scope_all: "Tất cả {n}", base_auto: "Tự động", base_sat: "Esri Satellite", base_dark: "Nền tối", theme_light: "Sáng", theme_dark: "Tối", kpi_key: "KCN trọng điểm", kpi_all: "KCN", factories: "Nhà máy", total_area: "Tổng diện tích (ha)", exact_sites: "Điểm GPS chính xác",
+      scope_key: "Trọng điểm ({n})", scope_all: "Tất cả {n}", base_auto: "Tự động", base_sat: "Esri Satellite", base_dark: "Nền tối", theme_light: "Sáng", theme_dark: "Tối", kpi_key: "KCN trọng điểm", kpi_all: "KCN", factories: "Nhà máy", total_area: "Tổng diện tích (ha)", exact_sites: "Điểm GPS chính xác", exact_pins: "Ghim GPS",
       legend_scale: "Thấp — Cao", legend_exact: "GPS chính xác ({n})", legend_note: "Phóng to để xem Esri Satellite · {n} KCN gộp theo tâm tỉnh liệt kê bên phải", sel_prov_all: "Mọi tỉnh · {n} KCN", showing_res: "{p} KCN · {f} nhà máy",
       tier_all: "Mọi nhóm", tier_high: "Cao", tier_medium: "Trung bình", tier_low: "Thấp", region_all: "Mọi vùng", province_all: "Mọi tỉnh/thành", power_all: "Mọi nguồn", owner_all: "Mọi chủ sở hữu", brand_all: "Mọi thương hiệu", sector_all: "Mọi ngành",
       chip_pr: "KCN bán điện", chip_active: "Đang triển khai", chip_brands: "Có thương hiệu", chip_exact: "GPS chính xác", chip_highfit: "Điểm phù hợp cao", chip_factories: "Có nhà máy", parks_tab: "KCN ({n})", factories_tab: "Nhà máy ({n})", sort_fit: "Điểm phù hợp", sort_area: "Diện tích (ha)", sort_brands: "Thương hiệu", sort_factories: "Nhà máy",
@@ -1521,7 +1530,7 @@ window.__IMW_DATA__ = (function () {
   };
 
   var state = {
-    lang: "en", theme: "dark", basemap: "auto", scope: "key", q: "", chips: {},
+    lang: "en", theme: "dark", basemap: "auto", showExactPins: true, scope: "key", q: "", chips: {},
     tier: "All", region: "All", province: "", power: "", owner: "", brand: "", sector: "",
     minArea: 0, metric: "count", compare: [],
     filteredParks: [], filteredFacs: [], filteredParkSet: {},
@@ -1982,7 +1991,8 @@ window.__IMW_DATA__ = (function () {
     safeMap(function () {
       map.setData(state.filteredParks, PARKS, {
         metric: state.metric, selectedProv: state.province || null,
-        selectedParkId: selectedParkId(), basemap: state.basemap, darkMode: isDark()
+        selectedParkId: selectedParkId(), basemap: state.basemap, darkMode: isDark(),
+        showExactPins: state.showExactPins
       });
     });
   }
@@ -2002,7 +2012,7 @@ window.__IMW_DATA__ = (function () {
     if (!container || !window.IMWMap) { if (el("mapFallback")) el("mapFallback").classList.remove("hidden"); return; }
     try {
       map = new window.IMWMap(container, DATA.provinces || { type: "FeatureCollection", features: [] }, {
-        basemap: state.basemap, darkMode: isDark(),
+        basemap: state.basemap, darkMode: isDark(), showExactPins: state.showExactPins,
         onSelectProvince: function (name) { onMapProvince(name); },
         onSelectPark: function (park) {
           if (!park) return;
@@ -2252,6 +2262,16 @@ window.__IMW_DATA__ = (function () {
       }
       if ((node = e.target.closest("[data-lang]"))) { setLang(node.getAttribute("data-lang")); return; }
       if ((node = e.target.closest("[data-base]"))) { setBasemap(node.getAttribute("data-base")); return; }
+      if ((node = e.target.closest("[data-exact-pins]"))) {
+        state.showExactPins = !state.showExactPins;
+        document.querySelectorAll("[data-exact-pins]").forEach(function (b) {
+          b.classList.toggle("is-on", state.showExactPins);
+          b.setAttribute("aria-pressed", state.showExactPins ? "true" : "false");
+        });
+        if (map && map.setShowExactPins) safeMap(function () { map.setShowExactPins(state.showExactPins); });
+        else syncMap();
+        return;
+      }
       if ((node = e.target.closest(".theme-btn"))) { setTheme(isDark() ? "light" : "dark"); return; }
       if ((node = e.target.closest("#filtersBtn"))) {
         var open = el("filterSheet") && el("filterSheet").classList.toggle("open");
