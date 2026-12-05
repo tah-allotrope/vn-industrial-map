@@ -202,6 +202,10 @@ html[data-theme="light"] .leaflet-control-attribution a { color: #4e6678; }
   border-color: #2dd4bf;
   box-shadow: 0 0 0 2px #0b1220, 0 0 0 4px #2dd4bf;
 }
+.imw-prov-bubble { background: rgba(20,184,166,0.88); color: #04131c; border: 1.5px solid #0b1220; border-radius: 999px; font-weight: 700; font-variant-numeric: tabular-nums; display: flex; align-items: center; justify-content: center; }
+.imw-prov-bubble.is-sel { background: #F59E0B; border-color: #F59E0B; }
+.imw-prov-pill { background: rgba(11,18,32,0.88); color: #f1f5f9; border: 1px solid rgba(45,212,191,0.65); border-radius: 999px; padding: 2px 8px; font-size: 11px; font-weight: 600; white-space: nowrap; }
+.imw-prov-pill.is-sel { border-color: #F59E0B; }
 .imw-map-tooltip {
   background: var(--surface); color: var(--text); border: 1px solid var(--border-2);
   border-radius: 6px; font-family: var(--font); font-size: 12px; line-height: 1.45;
@@ -254,13 +258,11 @@ html[data-theme="light"] .sw4 { background: #14b8a6; }
 
 /* ---------- Slide-over province drawer ---------- */
 .drawer {
-  position: fixed; top: 0; right: 0; width: min(386px, 100vw); height: 100dvh; z-index: 50;
+  position: relative; width: 348px; flex: none; min-height: 0;
   background: var(--surface); border-left: 1px solid var(--border-2);
   display: flex; flex-direction: column;
-  transform: translateX(103%); visibility: hidden;
-  transition: transform 0.24s ease, visibility 0s linear 0.24s;
 }
-.drawer.open { transform: translateX(0); visibility: visible; transition: transform 0.24s ease; }
+.drawer .close-btn { display: none; }
 .drawer-inner { flex: 1; min-height: 0; overflow-y: auto; padding: 16px 17px 20px; }
 .dhead { display: flex; align-items: flex-start; justify-content: space-between; gap: 12px; }
 .dhead .dkicker { margin: 0; color: var(--accent-2); font-size: 12.5px; font-weight: 700; }
@@ -419,53 +421,110 @@ html[data-theme="light"] .badge.low { background: #cfe0ea; color: #17394c; }
   padding: 8px 13px; border-radius: var(--radius); max-width: calc(100vw - 24px); text-align: center;
 }
 
+
+/* ---------- 3-pane workspace (desktop) ---------- */
+.workspace { display: flex; flex: 1; min-height: 0; overflow: hidden; }
+.filter-rail {
+  display: flex; flex-direction: column; gap: 12px; width: 272px; flex: none;
+  min-height: 0; overflow-y: auto; padding: 14px;
+  background: var(--surface); border-right: 1px solid var(--border);
+}
+.filter-rail .sheet-head, .rail-metric, .rail-foot { display: none; }
+.filter-rail .search { flex: none; max-width: none; width: 100%; }
+.filter-rail .scope-seg { display: flex; width: 100%; }
+.filter-rail .scope-seg button { flex: 1; }
+.filter-rail .result-note { margin-left: 0; }
+.privacy-note { margin: 0; font-size: 12px; color: var(--muted); }
+.kpi-pills { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
+.kpi-pill {
+  border: 1px solid var(--border-2); border-radius: var(--radius);
+  background: var(--surface); padding: 5px 9px; font-size: 12.5px; white-space: nowrap;
+}
+.kpi-pill b { font-weight: 700; }
+.topbar .phone-base-seg { display: none; }
+.map-stage { flex: 1; min-width: 0; display: flex; flex-direction: column; min-height: 0; background: var(--bg); position: relative; z-index: 0; }
+.map-toolbar {
+  display: flex; flex-wrap: wrap; align-items: center; gap: 8px;
+  padding: 8px 12px; background: var(--surface); border-bottom: 1px solid var(--border); flex-shrink: 0;
+}
+.map-toolbar .metric-sel { width: auto; flex: none; }
+.mode-badge {
+  margin-left: auto; font-size: 12px; font-weight: 700; padding: 4px 10px;
+  border: 1px solid var(--border-2); border-radius: 999px;
+  background: var(--accent-soft); color: var(--accent-2); white-space: nowrap;
+}
+.map-canvas-wrap { flex: 1; min-height: 0; position: relative; }
+.map-stage .map-canvas { height: 100%; min-height: 0; }
+.phone-controls, .phone-kpis { display: none; }
+.prov-chip {
+  display: flex; align-items: center; justify-content: space-between; gap: 8px; flex: none;
+  padding: 8px 12px; border-bottom: 1px solid var(--border);
+  background: var(--accent-soft); color: var(--text); font-weight: 700; font-size: 13px;
+}
+.prov-chip[hidden] { display: none; }
+.prov-chip button {
+  flex: none; width: 24px; height: 24px; border-radius: 6px;
+  border: 1px solid var(--border-2); background: var(--surface); color: var(--text); font-size: 14px; line-height: 1;
+}
+
 /* ---------- Phone: ultra-compact map-first (<= 960px) ---------- */
 @media (max-width: 960px) {
   body { overflow-y: auto; }
   .app { height: auto; min-height: 100dvh; overflow: visible; }
-  .topbar { flex-wrap: nowrap; height: 48px; padding: 6px 10px; gap: 8px; }
-  .brand { flex: 1 1 auto; gap: 8px; }
+  .workspace { display: block; overflow: visible; }
+  .topbar { flex-wrap: nowrap; height: 48px; padding: 6px 10px; gap: 7px; overflow: hidden; }
+  .brand { flex: 1 1 auto; gap: 7px; overflow: hidden; }
   .brand-text strong { display: none; }
-  .brand-text .phone-title { display: block; font-size: 14.5px; }
+  .brand-text .phone-title { display: block; font-size: 13.5px; overflow: hidden; text-overflow: ellipsis; }
   .brand-sub { display: none; }
-  .logo { height: 20px; max-width: 96px; }
+  .logo { height: 19px; max-width: 76px; }
   .filters-btn {
     display: inline-flex; align-items: center; flex: none;
     border: 1px solid var(--border-2); border-radius: var(--radius);
-    background: var(--surface); color: var(--text); padding: 6px 9px; font-size: 12.5px; font-weight: 700;
+    background: var(--surface); color: var(--text); padding: 6px 8px; font-size: 12.5px; font-weight: 700;
   }
   .filters-btn.has-filters { border-color: var(--accent-2); }
   .top-actions { display: none; }
-  .base-seg { flex: none; }
-  .base-seg .bl { display: none; }
-  .base-seg .bs { display: inline; }
-  .base-seg button { padding: 5px 7px; font-size: 11.5px; }
-  .filterstrip, .more-filters { display: none !important; }
-  .sheet {
-    position: fixed; top: 48px; left: 0; right: 0; z-index: 45;
-    background: var(--surface); border-bottom: 1px solid var(--border-2);
-    padding: 11px 12px 13px; max-height: calc(100dvh - 48px); overflow-y: auto;
-    flex-direction: column; gap: 10px;
+  .topbar .phone-base-seg { display: inline-flex; flex: none; }
+  .phone-base-seg .bl { display: none; }
+  .phone-base-seg .bs { display: inline; }
+  .phone-base-seg button { padding: 5px 6px; font-size: 11.5px; }
+  .filter-rail {
+    position: fixed; top: 48px; left: 0; right: 0; z-index: 45; width: auto;
+    background: var(--surface); border-right: 0; border-bottom: 1px solid var(--border-2);
+    padding: 11px 12px 13px; max-height: calc(100dvh - 48px); overflow-y: auto; display: none;
   }
-  .sheet.open { display: flex; }
-  .sheet-head { display: flex; align-items: center; justify-content: space-between; }
-  .sheet .search { flex: none; max-width: none; width: 100%; }
-  .sheet-scope, .sheet .scope-seg { display: flex; width: 100%; }
+  .filter-rail.open { display: flex; }
+  .filter-rail .sheet-head { display: flex; align-items: center; justify-content: space-between; }
+  .rail-metric { display: flex; }
+  .rail-foot { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+  .filter-rail .search { flex: none; max-width: none; width: 100%; }
+  .sheet-scope, .filter-rail .scope-seg { display: flex; width: 100%; }
   .sheet-scope button { flex: 1; }
-  .sheet-row { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
-  .mapwrap { flex: none; }
-  .map-canvas {
-    height: calc(100dvh - 110px); min-height: 360px; max-height: 68vh;
+  .map-toolbar { display: none; }
+  .map-stage { display: block; }
+  .map-canvas-wrap { flex: none; }
+  .map-stage .map-canvas {
+    height: calc(100dvh - 110px); min-height: 360px; max-height: 66vh;
     flex: none; width: 100%;
   }
+  .phone-controls { display: flex; flex-direction: column; }
+  .phone-hubs { display: flex; width: 100%; border-left: 0; border-right: 0; border-radius: 0; }
+  .phone-hubs button { flex: 1; }
   .provbar { padding: 8px 12px; }
-  .legendbar { padding: 9px 12px 10px; }
+  .map-legend-bar, .legendbar { padding: 9px 12px 10px; }
   .legend-note { flex: 1 1 100%; }
-  .statstrip { grid-template-columns: repeat(2, 1fr); }
+  .phone-kpis { display: grid; grid-template-columns: repeat(2, 1fr); }
   .stat { padding: 9px 12px 10px; border-bottom: 1px solid var(--border); }
   .stat:nth-child(2n) { border-right: 0; }
   .stat:nth-child(3), .stat:nth-child(4) { border-bottom: 0; }
-  .drawer { width: 100vw; }
+  .drawer {
+    position: fixed; top: 0; right: 0; width: 100vw; height: 100dvh; z-index: 50;
+    transform: translateX(103%); visibility: hidden;
+    transition: transform 0.24s ease, visibility 0s linear 0.24s;
+  }
+  .drawer.open { transform: translateX(0); visibility: visible; transition: transform 0.24s ease; }
+  .drawer .close-btn { display: inline-block; }
 }
 @media (max-width: 480px) {
   .facts { grid-template-columns: 1fr; }
@@ -491,44 +550,55 @@ html[data-theme="light"] .badge.low { background: #cfe0ea; color: #17394c; }
       </div>
     </div>
     <button type="button" class="filters-btn" id="filtersBtn" aria-expanded="false" aria-controls="filterSheet"><span data-i18n="filters">Filters</span><span class="badge-count" id="filterBadge" hidden>0</span></button>
-    <div class="seg base-seg" id="baseSeg" role="group" aria-label="Basemap">
-      <button type="button" data-base="esri" class="is-on" aria-pressed="true"><span class="bl">Esri Satellite</span><span class="bs">Esri</span></button>
+    <div class="seg base-seg phone-base-seg" id="baseSeg" role="group" aria-label="Basemap">
+      <button type="button" data-base="auto" class="is-on" aria-pressed="true"><span class="bl">Auto</span><span class="bs">Auto</span></button>
+      <button type="button" data-base="esri" aria-pressed="false"><span class="bl">Esri Satellite</span><span class="bs">Esri</span></button>
       <button type="button" data-base="dark" aria-pressed="false"><span class="bl">Dark basemap</span><span class="bs">Dark</span></button>
     </div>
     <div class="top-actions" id="deskActions">
-      <div class="seg scope-seg" role="group" aria-label="Park scope">
-        <button type="button" data-scope="key" class="is-on" aria-pressed="true">Key targets</button>
-        <button type="button" data-scope="all" aria-pressed="false">All 811</button>
+      <div class="kpi-pills" aria-label="Dataset totals">
+        <span class="kpi-pill"><span id="kpiParksLabel">Key parks</span> <b id="kpiParks">0</b> <span id="kpiParksTotal">/ 811</span></span>
+        <span class="kpi-pill"><span data-i18n="factories">Factories</span> <b id="kpiFactories">0</b></span>
+        <span class="kpi-pill"><span data-i18n="area_short">Area</span> <b id="kpiArea">0 ha</b></span>
+        <span class="kpi-pill"><span data-i18n="exact_sites">Exact-GPS sites</span> <b id="kpiExact">0</b></span>
       </div>
-      <label class="search"><span class="sr-only">Search parks</span><input id="q" data-search type="search" autocomplete="off" spellcheck="false" placeholder="Park, factory, MST, brand, province"></label>
       <div class="seg lang-seg" role="group" aria-label="Language">
         <button type="button" data-lang="en" class="is-on" aria-pressed="true">EN</button>
         <button type="button" data-lang="vi" aria-pressed="false">VI</button>
       </div>
       <button type="button" class="theme-btn" aria-pressed="true"><span class="theme-label">Light</span></button>
+      <button type="button" class="btn" id="resetBtn" data-i18n="reset">Reset</button>
     </div>
-    <div class="sheet" id="filterSheet" aria-label="Filters">
+  </header>
+
+  <div class="workspace">
+    <aside class="filter-rail sheet" id="filterSheet" aria-label="Filters">
       <div class="sheet-head"><strong data-i18n="filters">Filters</strong><button type="button" class="btn small" id="sheetClose">Close</button></div>
       <div class="seg scope-seg sheet-scope" role="group" aria-label="Park scope">
         <button type="button" data-scope="key" class="is-on" aria-pressed="true">Key targets</button>
         <button type="button" data-scope="all" aria-pressed="false">All 811</button>
       </div>
-      <label class="search sheet-search"><span class="sr-only">Search parks</span><input id="qM" data-search type="search" autocomplete="off" spellcheck="false" placeholder="Park, factory, MST, brand, province"></label>
-      <div class="fgroup"><div class="flabel" data-i18n="quick">Quick filters</div><div class="chips quick-chips" id="quickChipsM"></div></div>
-      <div class="fgroup"><label class="flabel" for="metricSelM" data-i18n="metric">Metric</label>
+      <label class="search"><span class="sr-only">Search parks</span><input id="q" data-search type="search" autocomplete="off" spellcheck="false" placeholder="Park, factory, MST, brand, province"></label>
+      <p class="result-note" id="resultNote"></p>
+      <div class="fgroup"><div class="flabel" data-i18n="quick">Quick filters</div><div class="chips quick-chips" id="quickChips"></div></div>
+      <div class="fgroup rail-metric"><label class="flabel" for="metricSelM" data-i18n="metric">Metric</label>
         <select id="metricSelM" class="select" data-field="metric">
           <option value="count">Parks</option><option value="area">Area ha</option><option value="highfit">High+Med fit</option><option value="factories">Factories</option>
         </select></div>
-      <div class="fgroup"><div class="flabel" data-i18n="tier">Score tier</div><div class="pills tier-pills" id="tierPillsM"></div></div>
-      <div class="fgroup"><div class="flabel" data-i18n="region">Region</div><div class="pills region-pills" id="regionPillsM"></div></div>
+      <div class="fgroup"><div class="flabel" data-i18n="tier">Score tier</div><div class="pills tier-pills" id="tierPills"></div></div>
+      <div class="fgroup"><div class="flabel" data-i18n="region">Region</div><div class="pills region-pills" id="regionPills"></div></div>
       <div class="fgroup selects">
-        <label class="flabel" for="provinceM" data-i18n="province">Province</label><select id="provinceM" class="select" data-field="province"></select>
-        <label class="flabel" for="powerM" data-i18n="power_l">Power seller</label><select id="powerM" class="select" data-field="power"></select>
-        <label class="flabel" for="ownerM" data-i18n="owner_group_l">Owner group</label><select id="ownerM" class="select" data-field="owner"></select>
-        <label class="flabel" for="brandM" data-i18n="brand">Brand</label><select id="brandM" class="select" data-field="brand"></select>
-        <label class="flabel" for="sectorM" data-i18n="sector_l">Sector</label><select id="sectorM" class="select" data-field="sector"></select>
+        <label class="flabel" for="province" data-i18n="province">Province</label><select id="province" class="select" data-field="province"></select>
+        <label class="flabel" for="power" data-i18n="power_l">Power seller</label><select id="power" class="select" data-field="power"></select>
+        <label class="flabel" for="owner" data-i18n="owner_group_l">Owner group</label><select id="owner" class="select" data-field="owner"></select>
+        <label class="flabel" for="brand" data-i18n="brand">Brand</label><select id="brand" class="select" data-field="brand"></select>
+        <label class="flabel" for="sector" data-i18n="sector_l">Sector</label><select id="sector" class="select" data-field="sector"></select>
       </div>
-      <div class="sheet-row">
+      <div class="fgroup"><div class="flabel"><span data-i18n="min_area">Min area</span><b id="areaVal">0 ha</b></div>
+        <input id="minArea" type="range" min="0" max="1000" step="25" value="0" aria-label="Minimum area in hectares">
+        <div class="range-ends"><span>0</span><span>1,000 ha</span></div></div>
+      <p class="privacy-note" data-i18n="privacy">Contacts excluded.</p>
+      <div class="sheet-row rail-foot">
         <div class="seg lang-seg" role="group" aria-label="Language">
           <button type="button" data-lang="en" class="is-on" aria-pressed="true">EN</button>
           <button type="button" data-lang="vi" aria-pressed="false">VI</button>
@@ -536,62 +606,57 @@ html[data-theme="light"] .badge.low { background: #cfe0ea; color: #17394c; }
         <button type="button" class="theme-btn" aria-pressed="true"><span class="theme-label">Light</span></button>
         <button type="button" class="btn" id="resetBtnM" data-i18n="reset">Reset</button>
       </div>
-    </div>
-  </header>
+    </aside>
 
-  <div class="filterstrip" id="filterStrip">
-    <div class="chips quick-chips" id="quickChips"></div>
-    <label class="sr-only" for="metricSel">Metric</label>
-    <select id="metricSel" class="select metric-sel" data-field="metric" aria-label="Choropleth metric">
-      <option value="count">Parks</option><option value="area">Area ha</option><option value="highfit">High+Med fit</option><option value="factories">Factories</option>
-    </select>
-    <button type="button" class="btn" id="moreFiltersBtn" aria-expanded="false" aria-controls="moreFilters">More filters</button>
-    <button type="button" class="btn primary" id="provinceListBtn">Province list</button>
-    <button type="button" class="btn" id="fitBtn">Vietnam</button>
-    <button type="button" class="btn ghost" id="resetBtn" data-i18n="reset">Reset</button>
-    <span class="result-note" id="resultNote"></span>
+    <main class="map-stage mapwrap">
+      <div class="map-toolbar" id="mapToolbar">
+        <label class="sr-only" for="metricSel">Metric</label>
+        <select id="metricSel" class="select metric-sel" data-field="metric" aria-label="Choropleth metric">
+          <option value="count">Parks</option><option value="area">Area ha</option><option value="highfit">High+Med fit</option><option value="factories">Factories</option>
+        </select>
+        <div class="seg base-seg toolbar-base-seg" role="group" aria-label="Basemap">
+          <button type="button" data-base="auto" class="is-on" aria-pressed="true"><span class="bl">Auto</span><span class="bs">Auto</span></button>
+          <button type="button" data-base="esri" aria-pressed="false"><span class="bl">Esri Satellite</span><span class="bs">Esri</span></button>
+          <button type="button" data-base="dark" aria-pressed="false"><span class="bl">Dark basemap</span><span class="bs">Dark</span></button>
+        </div>
+        <div class="seg hub-seg" role="group" aria-label="Hub jumps">
+          <button type="button" data-hub="vn">VN</button><button type="button" data-hub="north">North</button><button type="button" data-hub="south">South</button><button type="button" data-hub="central">Central</button>
+        </div>
+        <span class="mode-badge" aria-label="Map mode">Country · Dark</span>
+      </div>
+      <div class="map-canvas-wrap">
+        <div id="mapCanvas" class="map-canvas" role="region" aria-label="Vietnam industrial parks map"></div>
+      </div>
+      <div class="map-fallback hidden" id="mapFallback"><b>Map engine could not load</b><span>Reload the page to retry the Leaflet map.</span></div>
+      <div class="phone-controls">
+        <div class="seg hub-seg phone-hubs" role="group" aria-label="Hub jumps">
+          <button type="button" data-hub="vn">VN</button><button type="button" data-hub="north">North</button><button type="button" data-hub="south">South</button><button type="button" data-hub="central">Central</button>
+        </div>
+        <div class="provbar" id="provBar">
+          <span class="prov-summary" id="provSummary">All provinces</span>
+          <button type="button" class="btn primary small" id="openPanelBtn">Open list</button>
+        </div>
+      </div>
+      <div class="map-legend-bar legendbar" id="legend">
+        <span><strong data-i18n="legend_scale">Low — High</strong> <span class="sw sw0"></span><span class="sw sw2"></span><span class="sw sw4"></span></span>
+        <span><span class="diamond-sw" aria-hidden="true"></span><strong id="legendExact">Exact GPS (8)</strong></span>
+        <span class="legend-note" id="legendNote">Zoom in for Esri Satellite · 803 province-centroid parks list on the right</span>
+      </div>
+      <div class="statstrip phone-kpis" id="statStrip" aria-label="Dataset totals">
+        <div class="stat"><span class="sl" data-kpi="kpiParksLabel">Key parks</span><span class="sv" data-kpi="kpiParks">0</span><span class="ss" data-kpi="kpiParksTotal">/ 811</span></div>
+        <div class="stat"><span class="sl" data-i18n="factories">Factories</span><span class="sv" data-kpi="kpiFactories">0</span></div>
+        <div class="stat"><span class="sl" data-i18n="area_short">Area</span><span class="sv" data-kpi="kpiArea">0 ha</span></div>
+        <div class="stat"><span class="sl" data-i18n="exact_sites">Exact-GPS sites</span><span class="sv" data-kpi="kpiExact">0</span></div>
+      </div>
+    </main>
+
+    <aside class="drawer right-rail" id="drawer" aria-label="Parks and details" aria-hidden="false">
+      <div class="prov-chip" id="provChip" hidden><span id="provChipName"></span><button type="button" id="provChipClear" aria-label="Clear province filter">&times;</button></div>
+      <div class="drawer-inner" id="drawerBody"></div>
+      <div class="compare hidden" id="compareTray"></div>
+    </aside>
   </div>
-
-  <div class="more-filters hidden" id="moreFilters">
-    <div class="fgroup"><div class="flabel" data-i18n="tier">Score tier</div><div class="pills tier-pills" id="tierPills"></div></div>
-    <div class="fgroup"><div class="flabel" data-i18n="region">Region</div><div class="pills region-pills" id="regionPills"></div></div>
-    <div class="fgroup selects">
-      <label class="flabel" for="province" data-i18n="province">Province</label><select id="province" class="select" data-field="province"></select>
-      <label class="flabel" for="power" data-i18n="power_l">Power seller</label><select id="power" class="select" data-field="power"></select>
-      <label class="flabel" for="owner" data-i18n="owner_group_l">Owner group</label><select id="owner" class="select" data-field="owner"></select>
-      <label class="flabel" for="brand" data-i18n="brand">Brand</label><select id="brand" class="select" data-field="brand"></select>
-      <label class="flabel" for="sector" data-i18n="sector_l">Sector</label><select id="sector" class="select" data-field="sector"></select>
-    </div>
-    <div class="fgroup"><div class="flabel"><span data-i18n="min_area">Min area</span><b id="areaVal">0 ha</b></div>
-      <input id="minArea" type="range" min="0" max="1000" step="25" value="0" aria-label="Minimum area in hectares">
-      <div class="range-ends"><span>0</span><span>1,000 ha</span></div></div>
-  </div>
-
-  <main class="mapwrap">
-    <div id="mapCanvas" class="map-canvas" role="region" aria-label="Vietnam industrial parks map"></div>
-    <div class="map-fallback hidden" id="mapFallback"><b>Map engine could not load</b><span>Reload the page to retry the Leaflet map.</span></div>
-    <div class="provbar" id="provBar">
-      <span class="prov-summary" id="provSummary">All provinces</span>
-      <button type="button" class="btn primary small" id="openPanelBtn">Open panel</button>
-    </div>
-    <div class="legendbar" id="legend">
-      <span><strong data-i18n="legend_scale">Parks per province</strong> <span class="sw sw0"></span>Low <span class="sw sw2"></span><span class="sw sw4"></span> High</span>
-      <span><span class="diamond-sw" aria-hidden="true"></span><strong id="legendExact">Exact-GPS park site (8)</strong></span>
-      <span class="legend-note" id="legendNote">803 of 811 parks are province-centroid rollups — click any province to inspect</span>
-    </div>
-    <div class="statstrip" id="statStrip" aria-label="Dataset totals">
-      <div class="stat"><span class="sl" id="kpiParksLabel">Key parks</span><span class="sv" id="kpiParks">0</span><span class="ss" id="kpiParksTotal">/ 811</span></div>
-      <div class="stat"><span class="sl" data-i18n="factories">Factories</span><span class="sv" id="kpiFactories">0</span></div>
-      <div class="stat"><span class="sl" data-i18n="total_area">Total area ha</span><span class="sv" id="kpiArea">0</span></div>
-      <div class="stat"><span class="sl" data-i18n="exact_sites">Exact-GPS sites</span><span class="sv" id="kpiExact">0</span></div>
-    </div>
-  </main>
 </div>
-
-<aside class="drawer" id="drawer" aria-label="Province details" aria-hidden="true">
-  <div class="drawer-inner" id="drawerBody"></div>
-  <div class="compare hidden" id="compareTray"></div>
-</aside>
 
 <div class="modal-backdrop hidden" id="cmpModal" role="dialog" aria-modal="true" aria-labelledby="cmpTitle">
   <div class="modal">
@@ -609,18 +674,23 @@ window.__IMW_DATA__ = (function () {
   catch (e) { return { parks: [], factories: [], provinces: null, meta: {} }; }
 })();
 </script>
-<script>/* IMW Map Engine - Leaflet 1.9.4 core (Esri Satellite default / CARTO dark).
-   Public API: window.IMWMap(containerEl, geojson, opts) with setData,
-   setBasemap, setTheme, setMetric, fitVietnam, zoomToProvince, focusPark
-   and invalidateSize. Choropleth + exact-GPS pins live in map_layers.js. */
+<script>/* IMW Map Engine - Leaflet 1.9.4 core with auto-switch basemap.
+   Basemap modes: "auto" (default: CARTO Dark/Positron below zoom 8, Esri
+   World Imagery + Reference at zoom >= 8), "esri" (always satellite),
+   "dark" (always CARTO). Public API: window.IMWMap(containerEl, geojson,
+   opts) with setData, setBasemap, setTheme, setMetric, fitVietnam,
+   zoomToHub, zoomToProvince, focusPark and invalidateSize.
+   Choropleth + bubbles/pills + exact-GPS pins live in map_layers.js. */
 (function (global) {
   "use strict";
 
   var METRICS = ["count", "area", "highfit", "factories"];
   var ESRI_BASE = "https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}";
   var ESRI_REFERENCE = "https://server.arcgisonline.com/ArcGIS/rest/services/Reference/World_Boundaries_and_Places/MapServer/tile/{z}/{y}/{x}";
-  var CARTO_DARK = "https://{s}.basemaps.cartocdn.com/dark_all/{z}/{x}/{y}{r}.png";
-  var CARTO_LIGHT = "https://{s}.basemaps.cartocdn.com/light_all/{z}/{x}/{y}{r}.png";
+  var ESRI_DARK_BASE = "https://server.arcgisonline.com/ArcGIS/rest/services/Canvas/World_Dark_Gray_Base/MapServer/tile/{z}/{y}/{x}";
+  var ESRI_DARK_REF = "https://server.arcgisonline.com/ArcGIS/rest/services/Canvas/World_Dark_Gray_Reference/MapServer/tile/{z}/{y}/{x}";
+  var ESRI_LIGHT_BASE = "https://server.arcgisonline.com/ArcGIS/rest/services/Canvas/World_Light_Gray_Base/MapServer/tile/{z}/{y}/{x}";
+  var ESRI_LIGHT_REF = "https://server.arcgisonline.com/ArcGIS/rest/services/Canvas/World_Light_Gray_Reference/MapServer/tile/{z}/{y}/{x}";
 
   function isExact(park) {
     return !!park && (park.loc_precision === "park-level" || park.loc_precision === "source");
@@ -636,12 +706,19 @@ window.__IMW_DATA__ = (function () {
     return park && park.park_id != null ? park.park_id : park ? park.id : null;
   }
 
+  function normalizeBasemapMode(mode) {
+    return mode === "esri" || mode === "dark" ? mode : "auto";
+  }
+
   function IMWMap(containerEl, geojson, opts) {
     this.containerEl = containerEl || null;
     this.geojson = geojson || { type: "FeatureCollection", features: [] };
     this.geo = this.geojson;
     this.opts = opts || {};
-    this.basemap = this.opts.basemap === "dark" ? "dark" : "esri";
+    this.basemapMode = normalizeBasemapMode(this.opts.basemap);
+    this.basemap = this.basemapMode === "esri" ? "esri" : "dark";
+    this._activeBasemap = null;
+    this._lastViewKey = "";
     this.darkMode = this.opts.darkMode !== false;
     this.metric = "count";
     this.parks = [];
@@ -720,18 +797,69 @@ window.__IMW_DATA__ = (function () {
     this._baseGroup = L.layerGroup().addTo(this.leaflet);
     this._applyBaseTiles();
     if (typeof this._refreshLayers === "function") this._refreshLayers();
+    var self = this;
+    if (typeof this.leaflet.on === "function") {
+      this.leaflet.on("zoomend", function () { self._onZoomEnd(); });
+    }
     this.fitVietnam();
+    this._emitViewChange();
+  };
+
+  IMWMap.prototype._resolveBasemap = function () {
+    if (this.basemapMode === "esri") return "esri";
+    if (this.basemapMode === "dark") return "dark";
+    var z = this.leaflet && typeof this.leaflet.getZoom === "function" ? this.leaflet.getZoom() : 0;
+    return z >= 8 ? "esri" : "dark";
+  };
+
+  IMWMap.prototype._band = function () {
+    var z = this.leaflet && typeof this.leaflet.getZoom === "function" ? this.leaflet.getZoom() : 0;
+    return z >= 8 ? "detail" : "country";
+  };
+
+  IMWMap.prototype._emitViewChange = function () {
+    if (typeof this.opts.onViewChange !== "function") return;
+    var zoom = this.leaflet && typeof this.leaflet.getZoom === "function" ? this.leaflet.getZoom() : 0;
+    var activeBasemap = this._activeBasemap || this._resolveBasemap();
+    var payload = { zoom: zoom, activeBasemap: activeBasemap, band: zoom >= 8 ? "detail" : "country", mode: this.basemapMode, darkMode: this.darkMode };
+    var key = [payload.zoom, payload.activeBasemap, payload.band, payload.mode, payload.darkMode].join("|");
+    if (key === this._lastViewKey) return;
+    this._lastViewKey = key;
+    try { this.opts.onViewChange(payload); } catch (err) {}
+  };
+
+  IMWMap.prototype._onZoomEnd = function () {
+    if (!this.leaflet) return;
+    var resolved = this._resolveBasemap();
+    if (resolved !== this._activeBasemap) {
+      this._activeBasemap = resolved;
+      this.basemap = resolved;
+      this._applyBaseTiles();
+    }
+    if (typeof this._handleZoomEnd === "function") this._handleZoomEnd();
+    else if (typeof this._refreshBubbles === "function") this._refreshBubbles();
+    this._emitViewChange();
   };
 
   IMWMap.prototype._applyBaseTiles = function () {
     if (!this.leaflet || !this._baseGroup || !global.L) return;
     var L = global.L;
+    var active = this._resolveBasemap();
+    this._activeBasemap = active;
+    this.basemap = active;
     this._baseGroup.clearLayers();
-    if (this.basemap === "dark") {
-      L.tileLayer(this.darkMode ? CARTO_DARK : CARTO_LIGHT, {
-        subdomains: "abcd",
-        attribution: "CARTO · OSM",
-        maxZoom: 18
+    if (active === "dark") {
+      L.tileLayer(this.darkMode ? ESRI_DARK_BASE : ESRI_LIGHT_BASE, {
+        attribution: "Esri, HERE, Garmin, OSM",
+        maxZoom: 18,
+        maxNativeZoom: 16
+      }).addTo(this._baseGroup);
+      L.tileLayer(this.darkMode ? ESRI_DARK_REF : ESRI_LIGHT_REF, {
+        opacity: 0.72,
+        pane: "overlayPane",
+        zIndex: 450,
+        maxZoom: 18,
+        maxNativeZoom: 16
       }).addTo(this._baseGroup);
     } else {
       L.tileLayer(ESRI_BASE, {
@@ -758,21 +886,23 @@ window.__IMW_DATA__ = (function () {
     if (METRICS.indexOf(state.metric) >= 0) this.metric = state.metric;
     if (Object.prototype.hasOwnProperty.call(state, "selectedProv")) this.selectedProv = state.selectedProv || null;
     if (Object.prototype.hasOwnProperty.call(state, "selectedParkId")) this.selectedParkId = state.selectedParkId;
-    if (state.basemap !== undefined) this.setBasemap(state.basemap);
     if (state.darkMode !== undefined) this.setTheme(state.darkMode);
+    if (state.basemap !== undefined) this.setBasemap(state.basemap);
     if (typeof this._refreshLayers === "function") this._refreshLayers();
   };
 
   IMWMap.prototype.setBasemap = function (mode) {
-    this.basemap = mode === "dark" ? "dark" : "esri";
+    this.basemapMode = normalizeBasemapMode(mode);
     this._applyBaseTiles();
     if (typeof this._refreshProvinces === "function") this._refreshProvinces();
+    this._emitViewChange();
   };
 
   IMWMap.prototype.setTheme = function (isDark) {
     this.darkMode = !!isDark;
-    if (this.leaflet && this.basemap === "dark") this._applyBaseTiles();
+    if (this.leaflet && this._resolveBasemap() === "dark") this._applyBaseTiles();
     if (typeof this._refreshProvinces === "function") this._refreshProvinces();
+    this._emitViewChange();
   };
 
   IMWMap.prototype.setMetric = function (metric) {
@@ -789,7 +919,23 @@ window.__IMW_DATA__ = (function () {
       try { bounds = global.L.geoJSON(this.geojson).getBounds(); } catch (err2) {}
     }
     if (!bounds || (bounds.isValid && !bounds.isValid())) return false;
-    this.leaflet.fitBounds(bounds, { padding: [18, 18] });
+    this.leaflet.fitBounds(bounds, { padding: [16, 16] });
+    return true;
+  };
+
+  IMWMap.prototype.zoomToHub = function (hub) {
+    if (!this.leaflet) return false;
+    var key = String(hub || "").toLowerCase();
+    var hubs = {
+      north: { center: [21.05, 106.15], zoom: 9 },
+      south: { center: [10.95, 106.78], zoom: 9 },
+      central: { center: [16.05, 108.15], zoom: 9 }
+    };
+    if (key === "vn" || key === "vietnam" || key === "all") return this.fitVietnam();
+    var target = hubs[key];
+    if (!target) return false;
+    if (typeof this.leaflet.flyTo === "function") this.leaflet.flyTo(target.center, target.zoom);
+    else this.leaflet.setView(target.center, target.zoom);
     return true;
   };
 
@@ -803,7 +949,23 @@ window.__IMW_DATA__ = (function () {
     }
     if (!bounds || (bounds.isValid && !bounds.isValid())) return false;
     this.selectedProv = provName;
-    this.leaflet.fitBounds(bounds, { padding: [18, 18], maxZoom: 10, animate: true });
+    var fitZoom = null;
+    try {
+      if (typeof this.leaflet.getBoundsZoom === "function") {
+        fitZoom = this.leaflet.getBoundsZoom(bounds, false, [16, 16]);
+      }
+    } catch (err) {}
+    if (fitZoom !== null && isFinite(Number(fitZoom))) {
+      var targetZoom = Math.max(9, Math.min(10, Number(fitZoom)));
+      var center = bounds.getCenter();
+      if (typeof this.leaflet.flyTo === "function") this.leaflet.flyTo(center, targetZoom);
+      else this.leaflet.setView(center, targetZoom);
+      return true;
+    }
+    this.leaflet.fitBounds(bounds, { padding: [16, 16], maxZoom: 10, animate: true });
+    try {
+      if (this.leaflet.getZoom() < 9) this.leaflet.setView(bounds.getCenter(), 9);
+    } catch (err2) {}
     return true;
   };
 
@@ -870,7 +1032,7 @@ window.__IMW_DATA__ = (function () {
     if (!this.leaflet) return null;
     var c = this.leaflet.getCenter();
     var z = this.leaflet.getZoom();
-    return { lat: c.lat, lon: c.lng, lng: c.lng, zoom: z, z: z, band: z >= 9 ? 3 : z >= 7 ? 2 : 1 };
+    return { lat: c.lat, lon: c.lng, lng: c.lng, zoom: z, z: z, band: z >= 8 ? "detail" : "country", activeBasemap: this._activeBasemap || this._resolveBasemap(), mode: this.basemapMode };
   };
 
   IMWMap.prototype.destroy = function () {
@@ -883,11 +1045,14 @@ window.__IMW_DATA__ = (function () {
   global.IMWMap = IMWMap;
 })(typeof window !== "undefined" ? window : this);
 
-/* IMW Map Layers - 34-province GeoJSON choropleth + exact-GPS diamond pins.
+/* IMW Map Layers - band-aware 34-province choropleth + markers.
    Attaches rendering helpers onto window.IMWMap.prototype (loaded right
-   after src/map_engine.js). Only exact-GPS parks get a marker; every other
-   park is counted in its province polygon, never plotted at a fallback
-   point on this map. */
+   after src/map_engine.js). Country band (zoom < 8): richer teal choropleth
+   + compact non-overlapping province bubbles. Detail band (zoom >= 8):
+   softened choropleth (fillOpacity 0.08-0.20) so Esri imagery shows through
+   + one province pill per province. Both bands: only exact-GPS parks
+   (loc_precision "park-level"/"source") get a marker; every other park is
+   counted in its province polygon, never plotted at a fallback point. */
 (function (global) {
   "use strict";
 
@@ -941,6 +1106,46 @@ window.__IMW_DATA__ = (function () {
     return p.prov34 || p.name || p.NAME_1 || p.Name || p.province || "";
   }
 
+  proto._currentBand = function () {
+    if (typeof this._band === "function") return this._band();
+    var z = this.leaflet && typeof this.leaflet.getZoom === "function" ? this.leaflet.getZoom() : 0;
+    return z >= 8 ? "detail" : "country";
+  };
+
+  proto._currentResolved = function () {
+    if (typeof this._resolveBasemap === "function") return this._resolveBasemap();
+    if (this.basemapMode === "esri") return "esri";
+    if (this.basemapMode === "dark") return "dark";
+    return this._currentBand() === "detail" ? "esri" : "dark";
+  };
+
+  proto._labOf = function (feature) {
+    var p = (feature && feature.properties) || {};
+    var lab = p.lab;
+    if (lab && isFinite(Number(lab[0])) && isFinite(Number(lab[1]))) {
+      return { lon: Number(lab[0]), lat: Number(lab[1]) };
+    }
+    var name = nameOfFeature(feature);
+    var layer = this._layerByName && this._layerByName[name];
+    if (layer && typeof layer.getBounds === "function") {
+      try {
+        var c = layer.getBounds().getCenter();
+        if (c) return { lon: c.lng, lat: c.lat };
+      } catch (err) {}
+    }
+    return null;
+  };
+
+  proto._selectProvince = function (name, zoom) {
+    if (!name) return;
+    this.selectedProv = name;
+    this._refreshProvinces();
+    if (zoom) this.zoomToProvince(name);
+    if (typeof this.opts.onSelectProvince === "function") {
+      try { this.opts.onSelectProvince(name); } catch (err) {}
+    }
+  };
+
   /* ---------- aggregation over filtered parks, keyed by prov34 ---------- */
 
   proto._metricValue = function (stats) {
@@ -984,18 +1189,25 @@ window.__IMW_DATA__ = (function () {
     var name = nameOfFeature(feature);
     var stats = this.stats ? this.stats[name] : null;
     var ratio = stats && this._maxMetric > 0 ? clamp(this._metricValue(stats) / this._maxMetric, 0, 1) : 0;
-    var onDarkBasemap = this.basemap === "dark";
+    var detail = this._currentBand() === "detail";
+    var onDarkBasemap = this._currentResolved() === "dark";
     var selected = this.selectedProv === name;
-    var border = selected
-      ? "#F59E0B"
-      : onDarkBasemap
-        ? this.darkMode ? "rgba(148,163,184,0.65)" : "rgba(71,85,105,0.60)"
-        : "rgba(241,245,249,0.72)";
+    var fillOpacity = detail
+      ? 0.08 + 0.12 * ratio
+      : onDarkBasemap ? 0.25 + 0.47 * ratio : 0.14 + 0.30 * ratio;
+    if (selected) {
+      return { color: "#F59E0B", weight: 2.4, fillColor: "#14B8A6", fillOpacity: fillOpacity, interactive: true };
+    }
+    if (detail) {
+      return { color: "rgba(248,250,252,0.92)", weight: 1.4, fillColor: "#14B8A6", fillOpacity: fillOpacity, interactive: true };
+    }
     return {
-      color: border,
-      weight: selected ? 2.4 : 1.2,
+      color: onDarkBasemap
+        ? this.darkMode ? "rgba(148,163,184,0.65)" : "rgba(71,85,105,0.60)"
+        : "rgba(241,245,249,0.72)",
+      weight: 1.2,
       fillColor: "#14B8A6",
-      fillOpacity: onDarkBasemap ? 0.25 + 0.47 * ratio : 0.14 + 0.30 * ratio,
+      fillOpacity: fillOpacity,
       interactive: true
     };
   };
@@ -1027,10 +1239,11 @@ window.__IMW_DATA__ = (function () {
         layer.on("mouseover", function () {
           if (layer.setStyle) {
             var base = self._provinceStyle(feature);
+            var cap = self._currentBand() === "detail" ? 0.30 : 0.85;
             layer.setStyle({
               weight: 2.2,
               color: "#F59E0B",
-              fillOpacity: Math.min(0.85, (base.fillOpacity || 0) + 0.1)
+              fillOpacity: Math.min(cap, (base.fillOpacity || 0) + 0.1)
             });
           }
           if (layer.bringToFront) layer.bringToFront();
@@ -1039,15 +1252,140 @@ window.__IMW_DATA__ = (function () {
           if (self._provinceLayer && self._provinceLayer.resetStyle) self._provinceLayer.resetStyle(layer);
         });
         layer.on("click", function () {
-          self.selectedProv = name;
-          self._refreshProvinces();
-          self.zoomToProvince(name);
-          if (typeof self.opts.onSelectProvince === "function") {
-            try { self.opts.onSelectProvince(name); } catch (err) {}
-          }
+          self._selectProvince(name, true);
         });
       }
     }).addTo(this.leaflet);
+    this._lastBand = this._currentBand();
+    this._lastResolved = this._currentResolved();
+    if (typeof this._refreshBandLayers === "function") this._refreshBandLayers();
+  };
+
+  /* ---------- Layer 1b: country bubbles / detail pills ---------- */
+
+  proto._removeLayerField = function (field) {
+    if (this[field] && this.leaflet) {
+      try { this.leaflet.removeLayer(this[field]); } catch (err) {}
+    }
+    this[field] = null;
+  };
+
+  proto._provinceEntries = function () {
+    var entries = [];
+    var feats = this.features || [];
+    for (var i = 0; i < feats.length; i++) {
+      var name = nameOfFeature(feats[i]);
+      if (!name) continue;
+      var lab = this._labOf(feats[i]);
+      if (!lab) continue;
+      var s = (this.stats && this.stats[name]) || null;
+      entries.push({
+        name: name, lon: lab.lon, lat: lab.lat,
+        count: s ? s.count : 0, value: s ? this._metricValue(s) : 0
+      });
+    }
+    entries.sort(function (a, b) {
+      return b.value - a.value || b.count - a.count || a.name.localeCompare(b.name);
+    });
+    return entries;
+  };
+
+  proto._bubbleDiameter = function (value) {
+    var max = this._maxMetric || 0;
+    if (!max || !(value > 0)) return 18;
+    return Math.round(18 + 10 * Math.sqrt(clamp(value / max, 0, 1)));
+  };
+
+  proto._refreshBubbles = function () {
+    this._removeLayerField("_bubbleLayer");
+    if (!this.leaflet || !global.L || this._currentBand() !== "country") return;
+    var L = global.L;
+    var entries = this._provinceEntries();
+    var placed = [];
+    var group = L.layerGroup();
+    var self = this;
+    for (var i = 0; i < entries.length; i++) {
+      var e = entries[i];
+      if (!(e.count > 0)) continue;
+      var d = this._bubbleDiameter(e.value);
+      var r = d / 2;
+      var pt = null;
+      try { pt = this.leaflet.latLngToContainerPoint(L.latLng([e.lat, e.lon])); } catch (err) {}
+      if (pt) {
+        var collides = false;
+        for (var j = 0; j < placed.length; j++) {
+          var dx = pt.x - placed[j].x;
+          var dy = pt.y - placed[j].y;
+          if (Math.sqrt(dx * dx + dy * dy) < r + placed[j].r + 4) { collides = true; break; }
+        }
+        if (collides) continue;
+        placed.push({ x: pt.x, y: pt.y, r: r });
+      }
+      var icon = L.divIcon({
+        className: "imw-prov-bubble" + (this.selectedProv === e.name ? " is-sel" : ""),
+        html: esc(fmt(e.count)),
+        iconSize: [d, d],
+        iconAnchor: [r, r]
+      });
+      var marker = L.marker([e.lat, e.lon], { icon: icon, title: e.name });
+      marker.bindTooltip(this._provinceTooltip(e.name), {
+        sticky: true, opacity: 0.95, className: "imw-map-tooltip"
+      });
+      marker.on("click", (function (name) {
+        return function () { self._selectProvince(name, true); };
+      })(e.name));
+      group.addLayer(marker);
+    }
+    group.addTo(this.leaflet);
+    this._bubbleLayer = group;
+  };
+
+  proto._refreshPills = function () {
+    this._removeLayerField("_pillLayer");
+    if (!this.leaflet || !global.L || this._currentBand() !== "detail") return;
+    var L = global.L;
+    var entries = this._provinceEntries();
+    var group = L.layerGroup();
+    var self = this;
+    for (var i = 0; i < entries.length; i++) {
+      var e = entries[i];
+      var text = e.name + " · " + fmt(e.count);
+      var w = Math.round(18 + text.length * 6.4);
+      var h = 24;
+      var icon = L.divIcon({
+        className: "imw-prov-pill" + (this.selectedProv === e.name ? " is-sel" : ""),
+        html: esc(text),
+        iconSize: [w, h],
+        iconAnchor: [Math.round(w / 2), Math.round(h / 2)]
+      });
+      var marker = L.marker([e.lat, e.lon], { icon: icon, title: text });
+      marker.bindTooltip(this._provinceTooltip(e.name), {
+        sticky: true, opacity: 0.95, className: "imw-map-tooltip"
+      });
+      marker.on("click", (function (name) {
+        return function () { self._selectProvince(name, false); };
+      })(e.name));
+      group.addLayer(marker);
+    }
+    group.addTo(this.leaflet);
+    this._pillLayer = group;
+  };
+
+  proto._refreshBandLayers = function () {
+    this._removeLayerField("_bubbleLayer");
+    this._removeLayerField("_pillLayer");
+    if (this._currentBand() === "detail") this._refreshPills();
+    else this._refreshBubbles();
+  };
+
+  proto._handleZoomEnd = function () {
+    var band = this._currentBand();
+    var resolved = this._currentResolved();
+    if (band !== this._lastBand || resolved !== this._lastResolved) {
+      this._refreshProvinces();
+      return;
+    }
+    if (band === "country") this._refreshBubbles();
   };
 
   /* ---------- Layer 2: exact-GPS diamond pins only ---------- */
@@ -1152,11 +1490,11 @@ window.__IMW_DATA__ = (function () {
   var I18N = {
     en: {
       brand_title: "Vietnam Industrial Parks", phone_title: "VN Industrial Parks", brand_sub: "{parks} parks · {factories} factories · {provinces} provinces · {exact} exact-GPS sites", filters: "Filters", quick: "Quick filters", tier: "Score tier", region: "Region", province: "Province",
-      power_l: "Power seller", owner_group_l: "Owner group", brand: "Brand", sector_l: "Sector", min_area: "Min area", metric: "Metric", reset: "Reset", close: "Close", more_filters: "More filters", province_list: "Province list", vietnam: "Vietnam", open_panel: "Open panel", search_ph: "Park, factory, MST, brand, province",
-      scope_key: "Key targets ({n})", scope_all: "All {n}", base_sat: "Esri Satellite", base_dark: "Dark basemap", theme_light: "Light", theme_dark: "Dark", kpi_key: "Key parks", kpi_all: "Parks", factories: "Factories", total_area: "Total area ha", exact_sites: "Exact-GPS sites",
-      legend_scale: "Parks per province", legend_exact: "Exact-GPS park site ({n})", legend_note: "{n} of {t} parks are province-centroid rollups — click any province to inspect", sel_prov_all: "All provinces · {n} parks", showing_res: "{p} parks · {f} factories",
+      power_l: "Power seller", owner_group_l: "Owner group", brand: "Brand", sector_l: "Sector", min_area: "Min area", metric: "Metric", reset: "Reset", close: "Close", more_filters: "More filters", province_list: "Province list", vietnam: "Vietnam", open_panel: "Open list", privacy: "Contacts excluded.", area_short: "Area", search_ph: "Park, factory, MST, brand, province",
+      scope_key: "Key targets ({n})", scope_all: "All {n}", base_auto: "Auto", base_sat: "Esri Satellite", base_dark: "Dark basemap", theme_light: "Light", theme_dark: "Dark", kpi_key: "Key parks", kpi_all: "Parks", factories: "Factories", total_area: "Total area ha", exact_sites: "Exact-GPS sites",
+      legend_scale: "Low — High", legend_exact: "Exact GPS ({n})", legend_note: "Zoom in for Esri Satellite · {n} province-centroid parks list on the right", sel_prov_all: "All provinces · {n} parks", showing_res: "{p} parks · {f} factories",
       tier_all: "All tiers", tier_high: "High", tier_medium: "Medium", tier_low: "Low", region_all: "All regions", province_all: "All provinces", power_all: "All power", owner_all: "All owner groups", brand_all: "All brands", sector_all: "All sectors",
-      chip_pr: "Park-retailed", chip_active: "Active", chip_brands: "Has brands", chip_exact: "Exact GPS", parks_tab: "Parks ({n})", factories_tab: "Factories ({n})", sort_fit: "Fit Score", sort_area: "Area ha", sort_brands: "Brands", sort_factories: "Factories",
+      chip_pr: "Park-retailed", chip_active: "Active", chip_brands: "Has brands", chip_exact: "Exact GPS", chip_highfit: "High fit", chip_factories: "Has factories", parks_tab: "Parks ({n})", factories_tab: "Factories ({n})", sort_fit: "Fit Score", sort_area: "Area ha", sort_brands: "Brands", sort_factories: "Factories",
       sort_occ: "Occupancy %", sort_demand: "Demand MWh", sort_label: "Sort", show_more: "Show more", showing: "{n} of {t}", empty_title: "No parks in this view", empty_body: "Clear a filter, widen the scope, or pick another province.",
       add_compare: "+ Compare", in_compare: "In compare", compare_btn: "Compare", compare_n: "Compare ({n}/3)", compare_title: "Compare parks", compare_need: "Pick at least two parks.", compare_max: "Compare up to 3 parks.", copy_link: "Copy Link", toast_link: "Link copied",
       back_province: "← Back to province", back_park: "← Back to Park", provinces_title: "Provinces", provinces_sub: "{p} parks in {n} provinces", area_ha_flat: "Area ha", pr_count: "Park-retailed",
@@ -1167,11 +1505,11 @@ window.__IMW_DATA__ = (function () {
     },
     vi: {
       brand_title: "Khu công nghiệp Việt Nam", phone_title: "KCN Việt Nam", brand_sub: "{parks} KCN · {factories} nhà máy · {provinces} tỉnh · {exact} điểm GPS chính xác", filters: "Bộ lọc", quick: "Lọc nhanh", tier: "Nhóm điểm", region: "Vùng", province: "Tỉnh/thành",
-      power_l: "Đơn vị bán điện", owner_group_l: "Nhóm chủ sở hữu", brand: "Thương hiệu", sector_l: "Ngành", min_area: "Diện tích tối thiểu", metric: "Chỉ tiêu", reset: "Đặt lại", close: "Đóng", more_filters: "Bộ lọc thêm", province_list: "Danh sách tỉnh", vietnam: "Việt Nam", open_panel: "Mở panel", search_ph: "KCN, nhà máy, MST, thương hiệu, tỉnh",
-      scope_key: "Trọng điểm ({n})", scope_all: "Tất cả {n}", base_sat: "Esri Satellite", base_dark: "Nền tối", theme_light: "Sáng", theme_dark: "Tối", kpi_key: "KCN trọng điểm", kpi_all: "KCN", factories: "Nhà máy", total_area: "Tổng diện tích (ha)", exact_sites: "Điểm GPS chính xác",
-      legend_scale: "KCN theo tỉnh", legend_exact: "Điểm KCN GPS chính xác ({n})", legend_note: "{n} trong {t} KCN là gộp theo tỉnh — bấm một tỉnh để xem", sel_prov_all: "Mọi tỉnh · {n} KCN", showing_res: "{p} KCN · {f} nhà máy",
+      power_l: "Đơn vị bán điện", owner_group_l: "Nhóm chủ sở hữu", brand: "Thương hiệu", sector_l: "Ngành", min_area: "Diện tích tối thiểu", metric: "Chỉ tiêu", reset: "Đặt lại", close: "Đóng", more_filters: "Bộ lọc thêm", province_list: "Danh sách tỉnh", vietnam: "Việt Nam", open_panel: "Mở danh sách", privacy: "Không gồm liên hệ.", area_short: "Diện tích", search_ph: "KCN, nhà máy, MST, thương hiệu, tỉnh",
+      scope_key: "Trọng điểm ({n})", scope_all: "Tất cả {n}", base_auto: "Tự động", base_sat: "Esri Satellite", base_dark: "Nền tối", theme_light: "Sáng", theme_dark: "Tối", kpi_key: "KCN trọng điểm", kpi_all: "KCN", factories: "Nhà máy", total_area: "Tổng diện tích (ha)", exact_sites: "Điểm GPS chính xác",
+      legend_scale: "Thấp — Cao", legend_exact: "GPS chính xác ({n})", legend_note: "Phóng to để xem Esri Satellite · {n} KCN gộp theo tâm tỉnh liệt kê bên phải", sel_prov_all: "Mọi tỉnh · {n} KCN", showing_res: "{p} KCN · {f} nhà máy",
       tier_all: "Mọi nhóm", tier_high: "Cao", tier_medium: "Trung bình", tier_low: "Thấp", region_all: "Mọi vùng", province_all: "Mọi tỉnh/thành", power_all: "Mọi nguồn", owner_all: "Mọi chủ sở hữu", brand_all: "Mọi thương hiệu", sector_all: "Mọi ngành",
-      chip_pr: "KCN bán điện", chip_active: "Đang triển khai", chip_brands: "Có thương hiệu", chip_exact: "GPS chính xác", parks_tab: "KCN ({n})", factories_tab: "Nhà máy ({n})", sort_fit: "Điểm phù hợp", sort_area: "Diện tích (ha)", sort_brands: "Thương hiệu", sort_factories: "Nhà máy",
+      chip_pr: "KCN bán điện", chip_active: "Đang triển khai", chip_brands: "Có thương hiệu", chip_exact: "GPS chính xác", chip_highfit: "Điểm phù hợp cao", chip_factories: "Có nhà máy", parks_tab: "KCN ({n})", factories_tab: "Nhà máy ({n})", sort_fit: "Điểm phù hợp", sort_area: "Diện tích (ha)", sort_brands: "Thương hiệu", sort_factories: "Nhà máy",
       sort_occ: "Tỷ lệ lấp đầy (%)", sort_demand: "Điện tiêu thụ (MWh)", sort_label: "Sắp xếp", show_more: "Xem thêm", showing: "{n} trong {t}", empty_title: "Không có KCN trong khung này", empty_body: "Xóa bộ lọc, mở rộng phạm vi, hoặc chọn tỉnh khác.",
       add_compare: "+ So sánh", in_compare: "Đã chọn", compare_btn: "So sánh", compare_n: "So sánh ({n}/3)", compare_title: "So sánh KCN", compare_need: "Chọn ít nhất hai KCN.", compare_max: "Chỉ so sánh tối đa 3 KCN.", copy_link: "Sao chép liên kết", toast_link: "Đã sao chép liên kết",
       back_province: "← Quay lại tỉnh", back_park: "← Về KCN", provinces_title: "Tỉnh/thành", provinces_sub: "{p} KCN trong {n} tỉnh", area_ha_flat: "Diện tích (ha)", pr_count: "KCN bán điện",
@@ -1183,7 +1521,7 @@ window.__IMW_DATA__ = (function () {
   };
 
   var state = {
-    lang: "en", theme: "dark", basemap: "esri", scope: "key", q: "", chips: {},
+    lang: "en", theme: "dark", basemap: "auto", scope: "key", q: "", chips: {},
     tier: "All", region: "All", province: "", power: "", owner: "", brand: "", sector: "",
     minArea: 0, metric: "count", compare: [],
     filteredParks: [], filteredFacs: [], filteredParkSet: {},
@@ -1193,8 +1531,7 @@ window.__IMW_DATA__ = (function () {
   function el(id) { return document.getElementById(id); }
   function norm(v) {
     return String(v == null ? "" : v).normalize("NFD")
-      .replace(/[\u0300-\u036f]/g, "").replace(/đ/g, "d").replace(/Đ/g, "D")
-      .toLowerCase().trim();
+      .replace(/[\u0300-\u036f]/g, "").replace(/đ/g, "d").replace(/Đ/g, "D").toLowerCase().trim();
   }
   function esc(v) {
     return String(v == null ? "" : v).replace(/[&<>"']/g, function (c) {
@@ -1207,13 +1544,10 @@ window.__IMW_DATA__ = (function () {
     return isFinite(n) ? n : null;
   }
   function fmt(v, digits) {
-    var n = num(v);
-    if (n === null) return "—";
+    var n = num(v); if (n === null) return "—";
     var d = digits == null ? (Math.abs(n) >= 100 ? 0 : 1) : digits;
-    try {
-      return new Intl.NumberFormat(state.lang === "vi" ? "vi-VN" : "en-US",
-        { maximumFractionDigits: d }).format(n);
-    } catch (e) { return String(n); }
+    try { return new Intl.NumberFormat(state.lang === "vi" ? "vi-VN" : "en-US", { maximumFractionDigits: d }).format(n); }
+    catch (e) { return String(n); }
   }
   function t(key) {
     return (I18N[state.lang] && I18N[state.lang][key]) || I18N.en[key] || key;
@@ -1235,8 +1569,7 @@ window.__IMW_DATA__ = (function () {
     return out;
   }
   function shortCount(n) {
-    var v = num(n);
-    if (v === null) return "—";
+    var v = num(n); if (v === null) return "—";
     return v >= 1000 ? (v / 1000).toFixed(1) + "k" : fmt(v, 0);
   }
   function tierClass(tier) { return tier === "High" ? "high" : tier === "Medium" ? "medium" : "low"; }
@@ -1344,6 +1677,8 @@ window.__IMW_DATA__ = (function () {
     if (state.chips.pr && p.power_seller !== "Park-retailed") return false;
     if (state.chips.brands && p._brands.length === 0 && p.brand_count <= 0) return false;
     if (state.chips.exact && !p._exact) return false;
+    if (state.chips.highfit && p.score_tier !== "High" && p.score_tier !== "Medium") return false;
+    if (state.chips.factories && !(p._factories > 0)) return false;
     return true;
   }
   function passPark(p, ignoreProv) {
@@ -1414,16 +1749,13 @@ window.__IMW_DATA__ = (function () {
     if (state.brand) n++; if (state.sector) n++; if (state.minArea > 0) n++; if (state.q) n++;
     return n;
   }
-  /* ---------- rendering: KPIs, controls, legend ---------- */
   function renderKpis(parks, facs) {
     var area = 0, exact = 0;
     parks.forEach(function (p) { area += num(p.area_ha) || 0; if (p._exact) exact++; });
-    if (el("kpiParksLabel")) el("kpiParksLabel").textContent = state.scope === "key" ? t("kpi_key") : t("kpi_all");
-    if (el("kpiParks")) el("kpiParks").textContent = fmt(parks.length, 0);
-    if (el("kpiParksTotal")) el("kpiParksTotal").textContent = "/ " + fmt(PARKS.length, 0);
-    if (el("kpiFactories")) el("kpiFactories").textContent = fmt(facs.length, 0);
-    if (el("kpiArea")) el("kpiArea").textContent = shortCount(area);
-    if (el("kpiExact")) el("kpiExact").textContent = fmt(exact, 0);
+    function setKpi(id, txt) { var nd = el(id); if (nd) nd.textContent = txt; document.querySelectorAll('[data-kpi="' + id + '"]').forEach(function (x) { x.textContent = txt; }); }
+    setKpi("kpiParksLabel", state.scope === "key" ? t("kpi_key") : t("kpi_all"));
+    setKpi("kpiParks", fmt(parks.length, 0)); setKpi("kpiParksTotal", "/ " + fmt(PARKS.length, 0));
+    setKpi("kpiFactories", fmt(facs.length, 0)); setKpi("kpiArea", shortCount(area) + " ha"); setKpi("kpiExact", fmt(exact, 0));
     if (el("resultNote")) el("resultNote").textContent = tf("showing_res", { p: fmt(parks.length, 0), f: fmt(facs.length, 0) });
   }
   function renderScope() {
@@ -1435,7 +1767,7 @@ window.__IMW_DATA__ = (function () {
     });
   }
   function renderChips() {
-    var defs = [["pr", t("chip_pr")], ["active", t("chip_active")], ["brands", t("chip_brands")], ["exact", t("chip_exact")]];
+    var defs = [["pr", t("chip_pr")], ["active", t("chip_active")], ["highfit", t("chip_highfit")], ["brands", t("chip_brands")], ["exact", t("chip_exact")], ["factories", t("chip_factories")]];
     var html = defs.map(function (d) {
       return '<button type="button" class="chip' + (state.chips[d[0]] ? " active" : "") +
         '" data-chip="' + d[0] + '" aria-pressed="' + (state.chips[d[0]] ? "true" : "false") + '">' + esc(d[1]) + "</button>";
@@ -1478,17 +1810,15 @@ window.__IMW_DATA__ = (function () {
     if (el("filtersBtn")) el("filtersBtn").classList.toggle("has-filters", n > 0);
   }
   function renderProvBar(parks) {
-    if (!el("provSummary")) return;
-    el("provSummary").textContent = state.province
-      ? state.province + " · " + fmt(parks.length, 0) + " " + t("kpi_all").toLowerCase()
-      : tf("sel_prov_all", { n: fmt(parks.length, 0) });
+    if (el("provSummary")) el("provSummary").textContent = state.province ? state.province + " · " + fmt(parks.length, 0) + " " + t("kpi_all") : tf("sel_prov_all", { n: fmt(parks.length, 0) });
+    if (el("openPanelBtn")) el("openPanelBtn").textContent = t("open_panel") + " (" + fmt(parks.length, 0) + ")";
+    var chip = el("provChip"); if (chip) { chip.hidden = !state.province; if (state.province && el("provChipName")) el("provChipName").textContent = state.province; }
   }
   function renderLegend() {
     if (el("legendExact")) el("legendExact").textContent = tf("legend_exact", { n: fmt(EXACT_TOTAL, 0) });
     if (el("legendNote")) el("legendNote").textContent = tf("legend_note", { n: fmt(PARKS.length - EXACT_TOTAL, 0), t: fmt(PARKS.length, 0) });
   }
 
-  /* ---------- cards ---------- */
   function scoreBadge(o) {
     var score = num(o.fit_score);
     return '<span class="badge ' + tierClass(o.score_tier) + '">' + esc(t("score")) + " " +
@@ -1507,7 +1837,6 @@ window.__IMW_DATA__ = (function () {
     var exact = f.loc_precision === "source" || f.loc_precision === "park-level";
     return '<div class="card" data-factory="' + esc(f.factory_id) + '" role="button" tabindex="0">' + '<div class="card-top"><div><div class="card-title">' + esc(f._name) + "</div>" + '<div class="card-meta">' + esc([f._sector, f.park_name].filter(Boolean).join(" · ")) + "</div></div>" + scoreBadge(f) + '</div><div class="metrics"><span class="metric">' + fmt(f.power_demand_mwh, 0) + " MWh</span>" + '<span class="metric">' + esc(powerLabel(f.power_seller)) + "</span>" + (brands > 0 ? '<span class="metric brand">' + fmt(brands, 0) + " " + esc(t("brands")) + "</span>" : "") + '</div><div class="card-foot"><span class="card-meta">' + esc(f.mst ? "MST " + f.mst : f._alt || "") + "</span>" + '<span class="badge ' + (exact ? "exact" : "pc") + '">' + esc(exact ? t("exact") : precisionLabel(f.loc_precision)) + "</span></div></div>";
   }
-  /* ---------- drawer views ---------- */
   function drawerHead(kicker, title, summary) {
     return '<div class="dhead"><div><p class="dkicker">' + esc(kicker) + '</p><h2>' + esc(title) + '</h2><p class="dsum">' + esc(summary) + "</p></div>" + '<button type="button" class="close-btn" data-close-drawer="1">' + esc(t("close")) + "</button></div>";
   }
@@ -1535,7 +1864,7 @@ window.__IMW_DATA__ = (function () {
         ["factories", t("sort_factories")], ["occ", t("sort_occ")]];
   }
   function provinceViewHTML() {
-    var prov = state.drawer.prov || state.province || "";
+    var prov = state.province || state.drawer.prov || "";
     var parks = state.filteredParks.filter(function (p) { return p._prov34 === prov; });
     var facs = state.filteredFacs.filter(function (f) { return f._park ? f._park._prov34 === prov : f.prov34 === prov; });
     var area = 0, pr = 0, exactN = 0, region = "";
@@ -1620,16 +1949,12 @@ window.__IMW_DATA__ = (function () {
     var drawer = el("drawer"), body = el("drawerBody");
     if (!drawer || !body) return;
     drawer.classList.toggle("open", !!state.drawer.open);
-    drawer.setAttribute("aria-hidden", state.drawer.open ? "false" : "true");
-    if (!state.drawer.open) return;
-    if (state.drawer.kind === "list") body.innerHTML = provinceListHTML();
-    else if (state.drawer.kind === "park") {
-      var p = BY_ID[state.drawer.parkId];
-      body.innerHTML = p ? parkDetailHTML(p) : provinceViewHTML();
-    } else if (state.drawer.kind === "factory") {
-      var f = FACT_BY_ID[state.drawer.factoryId];
-      body.innerHTML = f ? factoryDetailHTML(f) : provinceViewHTML();
-    } else body.innerHTML = provinceViewHTML();
+    var phoneMq = window.matchMedia && window.matchMedia("(max-width: 960px)").matches;
+    drawer.setAttribute("aria-hidden", phoneMq && !state.drawer.open ? "true" : "false");
+    if (state.drawer.kind === "park" && BY_ID[state.drawer.parkId]) body.innerHTML = parkDetailHTML(BY_ID[state.drawer.parkId]);
+    else if (state.drawer.kind === "factory" && FACT_BY_ID[state.drawer.factoryId]) body.innerHTML = factoryDetailHTML(FACT_BY_ID[state.drawer.factoryId]);
+    else if (state.drawer.kind === "province" || state.province) body.innerHTML = provinceViewHTML();
+    else body.innerHTML = provinceListHTML();
   }
   function renderCompare() {
     var tray = el("compareTray");
@@ -1643,7 +1968,6 @@ window.__IMW_DATA__ = (function () {
           esc(p ? p._name : id) + '">' + esc(p ? p._name : id) + " ×</button>";
       }).join("") + '<button type="button" class="btn primary" data-open-cmp="1">' + esc(t("compare_btn")) + "</button>";
   }
-  /* ---------- map wiring (window.IMWMap contract) ---------- */
   function safeMap(fn) { try { return fn(); } catch (e) { return undefined; } }
   function selectedParkId() {
     if (state.drawer.kind === "park") return state.drawer.parkId;
@@ -1666,6 +1990,13 @@ window.__IMW_DATA__ = (function () {
     if (!map || !p) return;
     if (map.focusPark) safeMap(function () { map.focusPark(p); });
   }
+  function onViewChange(info) {
+    var z = info ? num(info.zoom) : null;
+    var band = (info && info.band) || (z != null && z >= 8 ? "detail" : "country");
+    var active = (info && info.activeBasemap) || (band === "detail" ? (state.basemap === "dark" ? "dark" : "esri") : (state.basemap === "esri" ? "esri" : "dark"));
+    var txt = (band === "detail" ? "Zoomed" : "Country") + " · " + (active === "esri" ? "Esri Satellite" : "Dark");
+    document.querySelectorAll(".mode-badge").forEach(function (n) { n.textContent = txt; });
+  }
   function initMap() {
     var container = el("mapCanvas");
     if (!container || !window.IMWMap) { if (el("mapFallback")) el("mapFallback").classList.remove("hidden"); return; }
@@ -1677,7 +2008,8 @@ window.__IMW_DATA__ = (function () {
           if (!park) return;
           var id = park.park_id || park.id || park;
           if (typeof id === "string") openPark(id, false);
-        }
+        },
+        onViewChange: function (info) { onViewChange(info); }
       });
     } catch (e) {
       map = null;
@@ -1693,7 +2025,6 @@ window.__IMW_DATA__ = (function () {
     }
     selectProvince(name, true, false);
   }
-  /* ---------- theme and language ---------- */
   function setTheme(theme) {
     state.theme = theme === "light" ? "light" : "dark";
     document.documentElement.setAttribute("data-theme", state.theme);
@@ -1718,8 +2049,8 @@ window.__IMW_DATA__ = (function () {
     if (el("brandSub")) el("brandSub").textContent = tf("brand_sub", { parks: fmt(PARKS.length, 0),
       factories: fmt(FACTORIES.length, 0), provinces: fmt(META.province_count || 34, 0), exact: fmt(EXACT_TOTAL, 0) });
     document.querySelectorAll("[data-base]").forEach(function (b) {
-      var bl = b.querySelector(".bl");
-      if (bl) bl.textContent = b.getAttribute("data-base") === "esri" ? t("base_sat") : t("base_dark");
+      var bl = b.querySelector(".bl"), mode = b.getAttribute("data-base");
+      if (bl) bl.textContent = mode === "esri" ? t("base_sat") : mode === "dark" ? t("base_dark") : t("base_auto");
     });
     var isDarkNow = isDark();
     document.querySelectorAll(".theme-btn").forEach(function (b) {
@@ -1740,15 +2071,12 @@ window.__IMW_DATA__ = (function () {
   function setLang(lang) {
     state.lang = lang === "vi" ? "vi" : "en";
     try { localStorage.setItem("imw-lang", state.lang); } catch (e) {}
-    [["province", "province_all"], ["power", "power_all"], ["owner", "owner_all"],
-      ["brand", "brand_all"], ["sector", "sector_all"]].forEach(function (pair) {
-      fillSelects(pair[0], FACETS[pair[0]], t(pair[1]));
-    });
+    [["province", "province_all"], ["power", "power_all"], ["owner", "owner_all"], ["brand", "brand_all"], ["sector", "sector_all"]].forEach(function (pair) { fillSelects(pair[0], FACETS[pair[0]], t(pair[1])); });
     updateStatic();
     applyAll();
   }
   function setBasemap(mode) {
-    state.basemap = mode === "dark" ? "dark" : "esri";
+    state.basemap = mode === "dark" || mode === "esri" ? mode : "auto"; onViewChange(null);
     document.querySelectorAll("[data-base]").forEach(function (b) {
       var on = b.getAttribute("data-base") === state.basemap;
       b.classList.toggle("is-on", on); b.setAttribute("aria-pressed", on ? "true" : "false");
@@ -1756,7 +2084,6 @@ window.__IMW_DATA__ = (function () {
     if (map && map.setBasemap) safeMap(function () { map.setBasemap(state.basemap); });
     syncMap();
   }
-  /* ---------- state actions ---------- */
   function applyAll() {
     var parks = getFiltered(), facs = state.filteredFacs;
     renderKpis(parks, facs); renderScope(); renderChips(); renderPills();
@@ -1768,7 +2095,7 @@ window.__IMW_DATA__ = (function () {
     state.province = ""; state.power = ""; state.owner = ""; state.brand = "";
     state.sector = ""; state.minArea = 0; state.metric = "count";
     state.drawer.limit = 120; state.drawer.sort = "fit"; state.drawer.tab = "parks";
-    if (state.drawer.open) state.drawer.kind = "list";
+    if (state.drawer.open) state.drawer.kind = "list"; setBasemap("auto");
     closeSheet(); applyAll();
     if (map && map.fitVietnam) safeMap(function () { map.fitVietnam(); });
   }
@@ -1805,7 +2132,7 @@ window.__IMW_DATA__ = (function () {
     if (el("drawerBody")) el("drawerBody").scrollTop = 0;
     if (focus && f._park) focusParkObj(f._park);
   }
-  function closeDrawer() { state.drawer.open = false; applyAll(); }
+  function closeDrawer() { state.drawer.open = false; if (!window.matchMedia || !window.matchMedia("(max-width: 960px)").matches) state.drawer.kind = state.province ? "province" : "list"; applyAll(); }
   function openDrawerList() {
     state.drawer.open = true; state.drawer.kind = "list"; state.drawer.limit = 120;
     applyAll();
@@ -1888,7 +2215,6 @@ window.__IMW_DATA__ = (function () {
     if (el("filterSheet")) el("filterSheet").classList.remove("open");
     if (el("filtersBtn")) el("filtersBtn").setAttribute("aria-expanded", "false");
   }
-  /* ---------- events ---------- */
   function bindEvents() {
     document.addEventListener("click", function (e) {
       if (!e.target || !e.target.closest) return;
@@ -1949,6 +2275,8 @@ window.__IMW_DATA__ = (function () {
       if ((node = e.target.closest("#resetBtn,#resetBtnM"))) { resetAll(); return; }
       if ((node = e.target.closest("#cmpClose"))) { closeCompareModal(); return; }
       if (e.target === el("cmpModal")) { closeCompareModal(); return; }
+      if ((node = e.target.closest("#provChipClear"))) { state.province = ""; state.drawer.prov = ""; state.drawer.kind = "list"; state.drawer.open = false; applyAll(); return; }
+      if ((node = e.target.closest("[data-hub]"))) { var hub = node.getAttribute("data-hub"); if (map) { if (hub === "vn") { if (map.fitVietnam) safeMap(function () { map.fitVietnam(); }); } else if (map.zoomToHub) safeMap(function () { map.zoomToHub(hub); }); else if (map.leaflet && map.leaflet.setView) { var hc = { north: [21.05, 106.15], south: [10.95, 106.78], central: [16.05, 108.15] }[hub]; if (hc) safeMap(function () { map.leaflet.setView(hc, 9); }); } } return; }
       if ((node = e.target.closest("[data-park]"))) { openPark(node.getAttribute("data-park"), true); return; }
       if ((node = e.target.closest("[data-factory]"))) { openFactory(node.getAttribute("data-factory"), true); return; }
     });
@@ -2006,7 +2334,6 @@ window.__IMW_DATA__ = (function () {
       else if (mq.addListener) mq.addListener(onMq);
     }
   }
-  /* ---------- boot ---------- */
   function boot() {
     state.theme = document.documentElement.getAttribute("data-theme") === "light" ? "light" : "dark";
     var lang = null;
@@ -2014,10 +2341,7 @@ window.__IMW_DATA__ = (function () {
     state.lang = lang === "vi" || lang === "en" ? lang
       : ((navigator.language || "").slice(0, 2) === "vi" ? "vi" : "en");
     buildFacets();
-    [["province", "province_all"], ["power", "power_all"], ["owner", "owner_all"],
-      ["brand", "brand_all"], ["sector", "sector_all"]].forEach(function (pair) {
-      fillSelects(pair[0], FACETS[pair[0]], t(pair[1]));
-    });
+    [["province", "province_all"], ["power", "power_all"], ["owner", "owner_all"], ["brand", "brand_all"], ["sector", "sector_all"]].forEach(function (pair) { fillSelects(pair[0], FACETS[pair[0]], t(pair[1])); });
     updateStatic();
     setTheme(state.theme);
     bindEvents();
