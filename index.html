@@ -470,6 +470,7 @@ html[data-theme="light"] .badge.low { background: #cfe0ea; color: #17394c; }
 .map-canvas-wrap { flex: 1; min-height: 0; position: relative; }
 .map-stage .map-canvas { height: 100%; min-height: 0; }
 .phone-controls, .phone-kpis { display: none; }
+.phone-info { display: contents; }
 .prov-chip {
   display: flex; align-items: center; justify-content: space-between; gap: 8px; flex: none;
   padding: 8px 12px; border-bottom: 1px solid var(--border);
@@ -483,10 +484,14 @@ html[data-theme="light"] .badge.low { background: #cfe0ea; color: #17394c; }
 
 /* ---------- Phone: ultra-compact map-first (<= 960px) ---------- */
 @media (max-width: 960px) {
-  body { overflow-y: auto; }
-  .app { height: auto; min-height: 100dvh; overflow: visible; }
-  .workspace { display: block; overflow: visible; }
-  .topbar { flex-wrap: nowrap; height: 48px; padding: 6px 10px; gap: 7px; overflow: hidden; }
+  /* Map-first phone: no page scroll, so one-finger drags always pan the map. */
+  body { overflow: hidden; overscroll-behavior: none; }
+  .workspace { flex-direction: column; }
+  .topbar {
+    flex-wrap: nowrap; gap: 7px; overflow: hidden;
+    height: calc(48px + env(safe-area-inset-top));
+    padding: calc(6px + env(safe-area-inset-top)) max(10px, env(safe-area-inset-right)) 6px max(10px, env(safe-area-inset-left));
+  }
   .brand { flex: 1 1 auto; gap: 7px; overflow: hidden; }
   .brand-text strong { display: none; }
   .brand-text .phone-title { display: block; font-size: 13.5px; overflow: hidden; text-overflow: ellipsis; }
@@ -504,9 +509,10 @@ html[data-theme="light"] .badge.low { background: #cfe0ea; color: #17394c; }
   .phone-base-seg .bs { display: inline; }
   .phone-base-seg button { padding: 5px 6px; font-size: 11.5px; }
   .filter-rail {
-    position: fixed; top: 48px; left: 0; right: 0; z-index: 45; width: auto;
+    position: fixed; top: calc(48px + env(safe-area-inset-top)); left: 0; right: 0; z-index: 45; width: auto;
     background: var(--surface); border-right: 0; border-bottom: 1px solid var(--border-2);
-    padding: 11px 12px 13px; max-height: min(62dvh, calc(100dvh - 48px)); overflow-y: auto; display: none;
+    padding: 11px max(12px, env(safe-area-inset-right)) 13px max(12px, env(safe-area-inset-left));
+    max-height: min(62dvh, calc(100dvh - 48px - env(safe-area-inset-top))); overflow-y: auto; display: none;
   }
   .filter-rail.open { display: flex; }
   .filter-rail .sheet-head { display: flex; align-items: center; justify-content: space-between; }
@@ -516,17 +522,17 @@ html[data-theme="light"] .badge.low { background: #cfe0ea; color: #17394c; }
   .sheet-scope, .filter-rail .scope-seg { display: flex; width: 100%; }
   .sheet-scope button { flex: 1; }
   .map-toolbar { display: none; }
-  .map-stage { display: block; }
-  .map-canvas-wrap { flex: none; }
-  .map-stage .map-canvas {
-    height: calc(100dvh - 110px); min-height: 360px; max-height: 66vh;
-    flex: none; width: 100%;
-  }
-  .phone-controls { display: flex; flex-direction: column; }
+  .map-stage { padding-bottom: env(safe-area-inset-bottom); }
+  .map-stage .map-canvas { width: 100%; }
+  .phone-controls { display: flex; flex-direction: column; flex: none; }
   .phone-hubs { display: flex; width: 100%; border-left: 0; border-right: 0; border-radius: 0; }
   .phone-hubs button { flex: 1; }
-  .provbar { padding: 8px 12px; }
-  .map-legend-bar, .legendbar { padding: 9px 12px 10px; }
+  .provbar { padding: 8px max(12px, env(safe-area-inset-right)) 8px max(12px, env(safe-area-inset-left)); }
+  .prov-summary { flex: 1; }
+  .phone-info { display: none; }
+  .phone-info.is-open { display: block; flex: none; max-height: 45dvh; overflow-y: auto; overscroll-behavior: contain; }
+  .info-toggle[aria-expanded="true"] { border-color: var(--accent-2); }
+  .map-legend-bar, .legendbar { padding: 9px max(12px, env(safe-area-inset-right)) 10px max(12px, env(safe-area-inset-left)); }
   .legend-note { flex: 1 1 100%; }
   .phone-kpis { display: grid; grid-template-columns: repeat(2, 1fr); }
   .stat { padding: 9px 12px 10px; border-bottom: 1px solid var(--border); }
@@ -535,6 +541,7 @@ html[data-theme="light"] .badge.low { background: #cfe0ea; color: #17394c; }
   .drawer {
     position: fixed; left: 0; right: 0; bottom: 0; top: auto; width: auto; height: min(62dvh, 620px); z-index: 50;
     border-left: 0; border-top: 1px solid var(--border-2); border-radius: 12px 12px 0 0;
+    padding-bottom: env(safe-area-inset-bottom);
     transform: translateY(103%); visibility: hidden;
     transition: transform 0.24s ease, visibility 0s linear 0.24s;
   }
@@ -652,9 +659,11 @@ html[data-theme="light"] .badge.low { background: #cfe0ea; color: #17394c; }
         </div>
         <div class="provbar" id="provBar">
           <span class="prov-summary" id="provSummary">All provinces</span>
+          <button type="button" class="btn small info-toggle" id="infoToggle" aria-expanded="false" aria-controls="phoneInfo" data-i18n="legend_btn">Legend</button>
           <button type="button" class="btn primary small" id="openPanelBtn">Open list</button>
         </div>
       </div>
+      <div class="phone-info" id="phoneInfo">
       <div class="map-legend-bar legendbar" id="legend">
         <span><strong data-i18n="legend_scale">Low — High</strong> <span class="sw sw0"></span><span class="sw sw2"></span><span class="sw sw4"></span></span>
         <span><span class="diamond-sw" aria-hidden="true"></span><strong id="legendExact">Exact GPS (8)</strong></span>
@@ -667,6 +676,7 @@ html[data-theme="light"] .badge.low { background: #cfe0ea; color: #17394c; }
         <div class="stat"><span class="sl" data-i18n="factories">Factories</span><span class="sv" data-kpi="kpiFactories">0</span></div>
         <div class="stat"><span class="sl" data-i18n="area_short">Area</span><span class="sv" data-kpi="kpiArea">0 ha</span></div>
         <div class="stat"><span class="sl" data-i18n="exact_sites">Exact-GPS sites</span><span class="sv" data-kpi="kpiExact">0</span></div>
+      </div>
       </div>
     </main>
 
@@ -822,6 +832,10 @@ window.__IMW_DATA__ = (function () {
       if (this.leaflet.createPane && !this.leaflet.getPane("exactPane")) this.leaflet.createPane("exactPane");
       var pane = this.leaflet.getPane ? this.leaflet.getPane("exactPane") : null;
       if (pane) pane.style.zIndex = 620;
+      // Label sandwich: reference labels above bubbles/pills (600), below exact pins (620) and tooltips (650).
+      if (!this.leaflet.getPane("labelsPane")) this.leaflet.createPane("labelsPane");
+      var lp = this.leaflet.getPane("labelsPane");
+      if (lp) { lp.style.zIndex = 610; lp.style.pointerEvents = "none"; }
     } catch (err) {}
     try {
       var bounds = L.geoJSON(this.geojson).getBounds();
@@ -894,13 +908,24 @@ window.__IMW_DATA__ = (function () {
       this.basemap = resolved;
       this._applyBaseTiles();
     }
+    this._syncLabelsPane();
     if (typeof this._handleZoomEnd === "function") this._handleZoomEnd();
     else if (typeof this._refreshBubbles === "function") this._refreshBubbles();
     this._emitViewChange();
   };
 
+  // Country band (bubbles) hides city labels so bubble counts stay clean;
+  // detail band shows them above pills. Bubbles name provinces on hover.
+  IMWMap.prototype._syncLabelsPane = function () {
+    var lp = this.leaflet && this.leaflet.getPane ? this.leaflet.getPane("labelsPane") : null;
+    if (!lp) return;
+    var country = typeof this._currentBand === "function" ? this._currentBand() === "country" : this.leaflet.getZoom() < 8;
+    lp.style.display = country ? "none" : "";
+  };
+
   IMWMap.prototype._applyBaseTiles = function () {
     if (!this.leaflet || !this._baseGroup || !global.L) return;
+    this._syncLabelsPane();
     var L = global.L;
     var active = this._resolveBasemap();
     this._activeBasemap = active;
@@ -933,7 +958,7 @@ window.__IMW_DATA__ = (function () {
       if (!self.leaflet || self._baseGroup !== group) return;
       L.tileLayer(refUrl, {
         opacity: refOpacity,
-        pane: "overlayPane",
+        pane: self.leaflet.getPane("labelsPane") ? "labelsPane" : "overlayPane",
         zIndex: 450,
         maxZoom: 18,
         maxNativeZoom: refMax,
@@ -2238,7 +2263,7 @@ window.__IMW_DATA__ = (function () {
       brand_title: "Vietnam Industrial Parks", phone_title: "VN Industrial Parks", brand_sub: "{parks} parks · {factories} factories · {provinces} provinces · {exact} exact-GPS sites", filters: "Filters", quick: "Quick filters", tier: "Score tier", region: "Region", province: "Province",
       power_l: "Power seller", owner_group_l: "Owner group", brand: "Brand", sector_l: "Sector", min_area: "Min area", metric: "Metric", reset: "Reset", close: "Close", more_filters: "More filters", province_list: "Province list", vietnam: "Vietnam", open_panel: "Open list", privacy: "Contacts excluded.", area_short: "Area", search_ph: "Park, factory, MST, brand, province",
       scope_key: "Key targets ({n})", scope_all: "All {n}", base_auto: "Auto", base_sat: "Esri Satellite", base_dark: "Dark basemap", theme_light: "Light", theme_dark: "Dark", kpi_key: "Key parks", kpi_all: "Parks", factories: "Factories", total_area: "Total area ha", exact_sites: "Exact-GPS sites", exact_pins: "Exact GPS pins",
-      legend_scale: "Low — High", legend_exact: "Exact GPS ({n})", legend_factory: "Factory (exact GPS, zoom 11+)", legend_cluster: "Cluster (count)", legend_note: "Zoom in for Esri Satellite · {n} province-centroid parks count as province rollups", sel_prov_all: "All provinces · {n} parks", showing_res: "{p} parks · {f} factories",
+      legend_btn: "Legend", legend_scale: "Low — High", legend_exact: "Exact GPS ({n})", legend_factory: "Factory (exact GPS, zoom 11+)", legend_cluster: "Cluster (count)", legend_note: "Zoom in for Esri Satellite · {n} province-centroid parks count as province rollups", sel_prov_all: "All provinces · {n} parks", showing_res: "{p} parks · {f} factories",
       tier_all: "All tiers", tier_high: "High", tier_medium: "Medium", tier_low: "Low", region_all: "All regions", province_all: "All provinces", power_all: "All power", owner_all: "All owner groups", brand_all: "All brands", sector_all: "All sectors",
       chip_pr: "Park-retailed", chip_active: "Active", chip_brands: "Has brands", chip_exact: "Exact GPS", chip_highfit: "High fit", chip_factories: "Has factories", parks_tab: "Parks ({n})", factories_tab: "Factories ({n})", sort_fit: "Fit Score", sort_area: "Area ha", sort_brands: "Brands", sort_factories: "Factories",
       sort_occ: "Occupancy %", sort_demand: "Demand MWh", sort_label: "Sort", show_more: "Show more", showing: "{n} of {t}", empty_title: "No parks in this view", empty_body: "Clear a filter, widen the scope, or pick another province.",
@@ -2257,7 +2282,7 @@ window.__IMW_DATA__ = (function () {
       brand_title: "Khu công nghiệp Việt Nam", phone_title: "KCN Việt Nam", brand_sub: "{parks} KCN · {factories} nhà máy · {provinces} tỉnh · {exact} điểm GPS chính xác", filters: "Bộ lọc", quick: "Lọc nhanh", tier: "Nhóm điểm", region: "Vùng", province: "Tỉnh/thành",
       power_l: "Đơn vị bán điện", owner_group_l: "Nhóm chủ sở hữu", brand: "Thương hiệu", sector_l: "Ngành", min_area: "Diện tích tối thiểu", metric: "Chỉ tiêu", reset: "Đặt lại", close: "Đóng", more_filters: "Bộ lọc thêm", province_list: "Danh sách tỉnh", vietnam: "Việt Nam", open_panel: "Mở danh sách", privacy: "Không gồm liên hệ.", area_short: "Diện tích", search_ph: "KCN, nhà máy, MST, thương hiệu, tỉnh",
       scope_key: "Trọng điểm ({n})", scope_all: "Tất cả {n}", base_auto: "Tự động", base_sat: "Esri Satellite", base_dark: "Nền tối", theme_light: "Sáng", theme_dark: "Tối", kpi_key: "KCN trọng điểm", kpi_all: "KCN", factories: "Nhà máy", total_area: "Tổng diện tích (ha)", exact_sites: "Điểm GPS chính xác", exact_pins: "Ghim GPS",
-      legend_scale: "Thấp — Cao", legend_exact: "GPS chính xác ({n})", legend_factory: "Nhà máy (GPS chính xác, phóng to 11+)", legend_cluster: "Cụm điểm (số lượng)", legend_note: "Phóng to để xem Esri Satellite · {n} KCN gộp theo tâm tỉnh tính là gộp cấp tỉnh", sel_prov_all: "Mọi tỉnh · {n} KCN", showing_res: "{p} KCN · {f} nhà máy",
+      legend_btn: "Chú giải", legend_scale: "Thấp — Cao", legend_exact: "GPS chính xác ({n})", legend_factory: "Nhà máy (GPS chính xác, phóng to 11+)", legend_cluster: "Cụm điểm (số lượng)", legend_note: "Phóng to để xem Esri Satellite · {n} KCN gộp theo tâm tỉnh tính là gộp cấp tỉnh", sel_prov_all: "Mọi tỉnh · {n} KCN", showing_res: "{p} KCN · {f} nhà máy",
       tier_all: "Mọi nhóm", tier_high: "Cao", tier_medium: "Trung bình", tier_low: "Thấp", region_all: "Mọi vùng", province_all: "Mọi tỉnh/thành", power_all: "Mọi nguồn", owner_all: "Mọi chủ sở hữu", brand_all: "Mọi thương hiệu", sector_all: "Mọi ngành",
       chip_pr: "KCN bán điện", chip_active: "Đang triển khai", chip_brands: "Có thương hiệu", chip_exact: "GPS chính xác", chip_highfit: "Điểm phù hợp cao", chip_factories: "Có nhà máy", parks_tab: "KCN ({n})", factories_tab: "Nhà máy ({n})", sort_fit: "Điểm phù hợp", sort_area: "Diện tích (ha)", sort_brands: "Thương hiệu", sort_factories: "Nhà máy",
       sort_occ: "Tỷ lệ lấp đầy (%)", sort_demand: "Điện tiêu thụ (MWh)", sort_label: "Sắp xếp", show_more: "Xem thêm", showing: "{n} trong {t}", empty_title: "Không có KCN trong khung này", empty_body: "Xóa bộ lọc, mở rộng phạm vi, hoặc chọn tỉnh khác.",
@@ -2530,7 +2555,7 @@ window.__IMW_DATA__ = (function () {
     function setKpi(id, txt) { var nd = el(id); if (nd) nd.textContent = txt; document.querySelectorAll('[data-kpi="' + id + '"]').forEach(function (x) { x.textContent = txt; }); }
     setKpi("kpiParksLabel", state.scope === "key" ? t("kpi_key") : t("kpi_all"));
     setKpi("kpiParks", fmt(parks.length, 0)); setKpi("kpiParksTotal", "/ " + fmt(PARKS.length, 0));
-    setKpi("kpiFactories", facText(facs.length)); setKpi("kpiArea", !hasArea && parks.length ? "—" : shortCount(area) + " ha"); setKpi("kpiExact", fmt(exact, 0));
+    setKpi("kpiFactories", facText(facs.length)); setKpi("kpiArea", !hasArea && parks.length ? "—" : shortCount(area) + " ha"); setKpi("kpiExact", fmt(exact, 0) + " / " + fmt(EXACT_TOTAL, 0));
     if (el("resultNote")) el("resultNote").textContent = tf("showing_res", { p: fmt(parks.length, 0), f: facText(facs.length) });
   }
   function renderScope() {
@@ -3082,6 +3107,11 @@ window.__IMW_DATA__ = (function () {
         node.setAttribute("aria-expanded", nowOpen ? "true" : "false"); return;
       }
       if ((node = e.target.closest("#provinceListBtn"))) { openDrawerList(); return; }
+      if ((node = e.target.closest("#infoToggle"))) {
+        var infoOpen = el("phoneInfo").classList.toggle("is-open");
+        node.setAttribute("aria-expanded", infoOpen ? "true" : "false");
+        if (map && map.invalidateSize) safeMap(function () { map.invalidateSize(); }); return;
+      }
       if ((node = e.target.closest("#openPanelBtn"))) {
         if (state.province) selectProvince(state.province, true); else openDrawerList();
         return;
