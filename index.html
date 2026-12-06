@@ -197,6 +197,9 @@ input[type="range"] { width: 100%; accent-color: var(--accent); }
 html[data-theme="light"] .leaflet-control-attribution { background: rgba(255, 255, 255, 0.78); color: #4e6678; }
 html[data-theme="light"] .leaflet-control-attribution a { color: #4e6678; }
 .leaflet-bar a { background: var(--surface); color: var(--text); border-bottom-color: var(--border); }
+.leaflet-bar a:hover, .leaflet-bar a:focus { background: var(--surface-2); color: var(--text); }
+.leaflet-bar a.imw-zoom-reset { display: flex; align-items: center; justify-content: center; }
+.leaflet-bar a.imw-zoom-reset svg { display: block; }
 .imw-gps-pin { width: 12px; height: 12px; background: transparent; border: 0; }
 .imw-gps-pin::before {
   content: ""; position: absolute; inset: 0; box-sizing: border-box;
@@ -824,7 +827,26 @@ window.__IMW_DATA__ = (function () {
       preferCanvas: true,
       tap: true
     });
-    L.control.zoom({ position: "bottomright" }).addTo(this.leaflet);
+    var zoomCtrl = L.control.zoom({ position: "bottomright" }).addTo(this.leaflet);
+    try {
+      var zc = zoomCtrl && zoomCtrl.getContainer ? zoomCtrl.getContainer() : null;
+      if (zc && global.document && global.document.createElement) {
+        var resetBtn = global.document.createElement("a");
+        resetBtn.className = "imw-zoom-reset";
+        resetBtn.href = "#";
+        resetBtn.title = "Full Vietnam view";
+        resetBtn.setAttribute("role", "button");
+        resetBtn.setAttribute("aria-label", "Full Vietnam view");
+        resetBtn.innerHTML = '<svg viewBox="0 0 20 20" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 7V3h4M13 3h4v4M17 13v4h-4M7 17H3v-4"/><circle cx="10" cy="10" r="2"/></svg>';
+        var selfZoom = this;
+        L.DomEvent.disableClickPropagation(resetBtn);
+        L.DomEvent.on(resetBtn, "click", function (ev) {
+          L.DomEvent.stop(ev);
+          selfZoom.fitVietnam();
+        });
+        zc.appendChild(resetBtn);
+      }
+    } catch (err) {}
     if (this.leaflet.attributionControl && this.leaflet.attributionControl.setPrefix) {
       this.leaflet.attributionControl.setPrefix(false);
     }
@@ -1071,15 +1093,18 @@ window.__IMW_DATA__ = (function () {
     if (!this.leaflet) return false;
     var key = String(hub || "").toLowerCase();
     var hubs = {
-      north: { center: [21.05, 106.15], zoom: 9 },
-      south: { center: [10.95, 106.78], zoom: 9 },
-      central: { center: [16.05, 108.15], zoom: 9 }
+      north: [[19.7, 103.5], [23.0, 108.1]],
+      south: [[8.8, 104.5], [12.3, 108.0]],
+      central: [[12.0, 105.5], [19.5, 109.5]]
     };
     if (key === "vn" || key === "vietnam" || key === "all") return this.fitVietnam();
-    var target = hubs[key];
-    if (!target) return false;
-    if (typeof this.leaflet.flyTo === "function") this.leaflet.flyTo(target.center, target.zoom);
-    else this.leaflet.setView(target.center, target.zoom);
+    var bounds = hubs[key];
+    if (!bounds) return false;
+    if (typeof this.leaflet.flyToBounds === "function") {
+      this.leaflet.flyToBounds(bounds, { padding: [16, 16], maxZoom: 8.5 });
+    } else if (typeof this.leaflet.fitBounds === "function") {
+      this.leaflet.fitBounds(bounds, { padding: [16, 16], maxZoom: 8.5, animate: true });
+    }
     return true;
   };
 
@@ -1446,7 +1471,7 @@ window.__IMW_DATA__ = (function () {
           if (self._provinceLayer && self._provinceLayer.resetStyle) self._provinceLayer.resetStyle(layer);
         });
         layer.on("click", function () {
-          self._selectProvince(name, true);
+          if (self._currentBand() !== "detail") self._selectProvince(name, true);
         });
       }
     }).addTo(this.leaflet);
